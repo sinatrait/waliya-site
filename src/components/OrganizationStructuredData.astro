@@ -1,0 +1,26 @@
+---
+const siteUrl = new URL("/", Astro.site).href;
+const organizationId = `${siteUrl}#organization`;
+const structuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": organizationId,
+			name: "Waliya Enterprizes",
+			alternateName: "Waliya",
+			url: siteUrl,
+		},
+		{
+			"@type": "WebSite",
+			"@id": `${siteUrl}#website`,
+			url: siteUrl,
+			name: "Waliya",
+			publisher: { "@id": organizationId },
+			inLanguage: ["en", "ar"],
+		},
+	],
+});
+---
+
+<script type="application/ld+json" set:html={structuredData}></script>

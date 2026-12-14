@@ -1,64 +1,85 @@
 ---
+import { withTrailingSlash } from "../utils/url";
 import ServiceCard from "./ServiceCard.astro";
 
+const isArabic = Astro.url.pathname.startsWith("/ar");
+const localizedHref = (href: string) =>
+	withTrailingSlash(isArabic ? `/ar${href}` : href);
 const services = [
 	{
 		title: "Website Design & Development",
+		titleAr: "تصميم وتطوير المواقع الإلكترونية",
 		icon: "website",
 		description:
 			"Custom-built, responsive websites that act as the digital storefront for your business.",
+		descriptionAr:
+			"مواقع متجاوبة مصممة خصيصاً لتكون واجهتك الرقمية أمام عملائك.",
 	},
 	{
 		title: "UI/UX Design",
+		titleAr: "تصميم واجهات وتجربة المستخدم",
 		icon: "uiux",
 		description:
 			"Intuitive user journeys and polished interfaces that make every digital interaction feel effortless.",
+		descriptionAr:
+			"مسارات استخدام واضحة وواجهات متقنة تجعل التفاعل الرقمي أكثر سهولة.",
 	},
 	{
 		title: "Graphic Design & Branding",
+		titleAr: "التصميم الجرافيكي وبناء العلامة التجارية",
 		icon: "branding",
 		description:
 			"Logo creation and visual identities that ensure your brand looks professional everywhere.",
+		descriptionAr:
+			"تصميم الشعارات والهويات البصرية بما يضمن ظهور علامتك التجارية بصورة احترافية في مختلف الاستخدامات.",
 	},
 	{
 		title: "Digital Marketing",
+		titleAr: "التسويق الرقمي",
 		icon: "marketing",
 		description:
 			"Data-driven strategies to increase your visibility and drive qualified traffic to your site.",
+		descriptionAr:
+			"استراتيجيات قائمة على البيانات لتعزيز ظهورك وجذب زيارات مؤهلة إلى موقعك.",
 	},
 ];
 ---
 
-<section class="bg-[linear-gradient(180deg,#F7F6F2_0%,#FFFFFF_100%)] py-20 dark:bg-none dark:bg-dark-page md:py-24">
+<section class="bg-warm-ivory py-20 dark:bg-dark-navy md:py-24">
 	<div class="mx-auto max-w-7xl px-6">
 		<div class="max-w-2xl">
 			<p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
-				What we do
+				{isArabic ? "ما نقدمه" : "What we do"}
 			</p>
 			<h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary-dark dark:text-dark-text md:text-4xl">
-				Our Services
+				{isArabic ? "خدماتنا" : "Our Services"}
 			</h2>
 			<p class="mt-4 text-lg leading-8 text-text">
-				Practical digital solutions to help your business build, maintain, and grow its online presence.
+				{isArabic
+					? "حلول رقمية عملية تساعد أعمالك على بناء حضورها الإلكتروني وصيانته وتنميته."
+					: "Practical digital solutions to help your business build, maintain, and grow its online presence."}
 			</p>
 		</div>
 
 		<div class="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-3">
 			{services.map((service, index) => (
 				<ServiceCard
-					{...service}
+					title={isArabic ? service.titleAr : service.title}
+					icon={service.icon}
+					description={isArabic ? service.descriptionAr : service.description}
 					showBullets={false}
 					layout={index === 0 || index === 3 ? "wide" : "standard"}
 					variant={index === 0 ? "featured" : index === 3 ? "surface" : "standard"}
+					locale={isArabic ? "ar" : "en"}
 				/>
 			))}
 		</div>
 		<div class="mx-auto mt-8 max-w-6xl">
 			<a
-				href="/services"
+				href={localizedHref("/services")}
 				class="inline-flex items-center gap-2 text-sm font-semibold text-primary-green transition-colors hover:text-primary-dark dark:text-dark-green dark:hover:text-dark-text"
 			>
-				Learn more about our services <span aria-hidden="true">→</span>
+				{isArabic ? "تعرّف على خدماتنا" : "Learn more about our services"} <span aria-hidden="true">{isArabic ? "←" : "→"}</span>
 			</a>
 		</div>
 	</div>

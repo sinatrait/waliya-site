@@ -1,185 +1,532 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ClientDrawer from "../components/ClientDrawer.astro";
+import DataPointDrawer from "../components/DataPointDrawer.astro";
+import SVFPolymersDrawer from "../components/SVFPolymersDrawer.astro";
+import WaliyaCateringDrawer from "../components/WaliyaCateringDrawer.astro";
 
-const stories = [
+const clients = [
 	{
-		client: "The United Trust",
-		image: "/images/united-trust.jpg",
-		imageAlt: "The United Trust homepage",
-		services: [
-			"Website Design & Development",
-			"Website Maintenance",
-			"Graphic Design & Branding",
-			"Digital Marketing",
-		],
-		profile:
-			"A non-profit organization with more than 31 years of service, focused on education, healthcare, and community welfare.",
-		challenge:
-			"Presenting decades of diverse charitable work — including schools, hospitals, food programs, and housing — in a way that feels credible, organized, and easy for donors and partners to understand.",
-		solution:
-			"We designed and developed a comprehensive website that organizes the Trust’s initiatives, highlights its ISO certification, and tells the story of its mission.",
-		result:
-			"A professional, trustworthy online presence that effectively communicates the scale and impact of the Trust’s work.",
-		metrics: [
-			{ value: "2x", label: "Increase in volunteer inquiries" },
-			{ value: "40%", label: "Increase in organic traffic" },
-		],
-		url: "https://www.theunitedtrust.in/",
-	},
-	{
-		client: "The United Group",
-		image: "/images/united-group.jpg",
+		id: "united-group",
+		title: "The United Group",
+		image: "/images/united-group.webp",
 		imageAlt: "The United Group homepage",
-		services: [
-			"Website Design & Development",
-			"Website Maintenance",
-			"Graphic Design & Branding",
-			"Digital Marketing",
-		],
-		profile:
-			"A diversified corporate group operating in finance, investment, infrastructure, and general trading.",
+		imageWidth: "1280",
+		imageHeight: "978",
+		tags: ["Website project"],
+		profile: "A corporate website project for The United Group.",
 		challenge:
-			"Creating a digital presence that reflects the scale and professionalism of a multi-sector business group while clearly explaining four distinct business pathways.",
-		solution:
-			"We built a structured corporate website that presents each business division clearly, communicates the Group’s values of Integrity, Excellence, and Innovation, and establishes authority across its industries.",
-		result:
-			"A central, credible hub for the Group’s diverse operations, designed to connect with prospective partners and clients.",
-		metrics: [
-			{ value: "3x", label: "Increase in B2B inquiries" },
-			{ value: "60%", label: "Faster page load speed" },
-		],
+			"The case study focuses on presenting the organisation and its business areas through a corporate website.",
+		action: "Waliya designed and/or developed the website.",
+		result: "The completed website presents The United Group in a corporate format.",
 		url: "https://www.theunitedgroup.co.in/",
 	},
 	{
-		client: "Soulax",
-		image: "/images/soulax.jpg",
-		imageAlt: "Soulax homepage",
-		services: ["Website Design & Development", "Graphic Design & Branding"],
-		profile:
-			"A deep-tech company specializing in Agentic AI, IoT, and Big Data for manufacturing, logistics, and supply chain.",
+		id: "united-trust",
+		title: "The United Trust",
+		image: "/images/united-trust.webp",
+		imageAlt: "The United Trust homepage",
+		imageWidth: "1280",
+		imageHeight: "800",
+		tags: ["Website project"],
+		profile: "A website project for The United Trust.",
 		challenge:
-			"Translating complex technical capabilities — including AI, cloud engineering, and IoT platforms — into clear, outcome-driven messaging for enterprise decision-makers.",
-		solution:
-			"We developed a modern, authoritative website that leads with real-world applications and measurable results, positioning Soulax as a strategic technology partner.",
-		result:
-			"A high-end digital presence that clearly communicates Soulax’s value proposition and supports its sales and partnership efforts.",
-		metrics: [
-			{ value: "45%", label: "More qualified demo requests" },
-			{ value: "2x", label: "Longer average session duration" },
-		],
+			"The case study focuses on presenting information about the organisation through its website.",
+		action: "Waliya designed and/or developed the website.",
+		result: "The completed website presents information about the organisation and its work.",
+		url: "https://www.theunitedtrust.in/",
+	},
+	{
+		id: "soulax",
+		title: "Soulax",
+		image: "/images/soulax.webp",
+		imageAlt: "Soulax homepage",
+		imageWidth: "1280",
+		imageHeight: "880",
+		tags: ["Website project"],
+		profile: "A website project presenting Soulax’s technology capabilities and applications.",
+		challenge:
+			"The case study focuses on presenting Soulax’s technology capabilities and applications through its website.",
+		action: "Waliya designed and/or developed the website.",
+		result: "The website presents Soulax’s technology capabilities and applications.",
 		url: "https://www.soulax.io/",
 	},
 	{
-		client: "Aleena Mansur",
-		image: "/images/aleena-mansur.jpg",
+		id: "aleena-mansur",
+		title: "Aleena Mansur",
+		image: "/images/aleena-mansur.webp",
 		imageAlt: "Aleena Mansur homepage",
-		services: ["Website Design & Development", "Website Maintenance"],
+		imageWidth: "1280",
+		imageHeight: "1095",
+		tags: ["Website project"],
 		profile:
-			"A professional Supercross racer and trailblazer in Indian motorsport, competing at national and international levels.",
+			"A personal website project presenting Aleena Mansur’s racing profile and stated ambitions.",
 		challenge:
-			"Building a high-energy personal brand website that captures the adrenaline of the sport while professionally presenting her achievements, sponsorship opportunities, and ambition to compete in global events like the Dakar Rally.",
-		solution:
-			"We designed and developed a dynamic, visually striking site that showcases her racing career, integrates sponsor visibility, and tells her story as a rising star in motorsport.",
-		result:
-			"A powerful personal brand hub that attracts sponsorships, media attention, and connects her with a global audience of motorsport fans.",
-		metrics: [
-			{ value: "3", label: "High-profile sponsorship inquiries" },
-			{ value: "80%", label: "Increase in global audience reach" },
-		],
+			"The case study focuses on presenting Aleena Mansur’s profile and stated ambitions through her website.",
+		action: "Waliya designed and/or developed the website.",
+		result: "The website presents Aleena Mansur’s profile and stated ambitions.",
 		url: "https://www.aleenamansur.com/",
 	},
 ];
+
+const [featuredClient, ...otherClients] = clients;
 ---
 
 <BaseLayout
-	title="Client Stories"
-	description="See how we have helped businesses and organizations build credible online presences."
+	title="Website Projects & Client Stories"
+	description="Explore selected website projects by Waliya for The United Group, The United Trust, Soulax, Aleena Mansur, SVF Polymers, and DataPoint Tech."
 >
-	<section class="mx-auto max-w-7xl px-6 py-20 md:py-28">
-		<div class="max-w-3xl">
-			<p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
-				Client stories
-			</p>
-			<h1 class="mt-4 text-4xl font-semibold tracking-tight text-primary-dark dark:text-dark-text md:text-5xl">
-				Digital work that moves organizations forward.
-			</h1>
-			<p class="mt-5 text-lg leading-8 text-text">
-				Discover how we help organizations communicate their work, clarify their offering, and
-				build a stronger online presence.
-			</p>
-		</div>
+	<div data-client-stories>
+		<section class="border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy">
+			<div class="waliya-container py-16 md:py-24">
+				<div class="max-w-4xl">
+					<p class="waliya-eyebrow">Client stories</p>
+					<h1 class="mt-5 text-4xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text sm:text-5xl md:text-6xl">
+						Digital work, considered from the first detail.
+					</h1>
+					<p class="mt-6 max-w-2xl text-lg leading-8 text-graphite dark:text-dark-text/80">
+						A selection of client projects shaped around each organization’s identity, audience, and needs.
+					</p>
+				</div>
+			</div>
+		</section>
 
-		<div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-			{
-				stories.map((story) => (
-					<article class="group flex flex-col overflow-hidden rounded-t-md border border-border bg-white dark:bg-dark-surface">
-						<div class="h-48 overflow-hidden border-b border-border">
+		<section class="bg-warm-ivory py-16 dark:bg-dark-navy md:py-24" aria-labelledby="client-projects-heading">
+			<div class="waliya-container">
+				<div class="mb-10 max-w-3xl">
+					<p class="waliya-eyebrow">Selected client projects</p>
+					<h2 id="client-projects-heading" class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text md:text-5xl">
+						Work across organizations and industries.
+					</h2>
+				</div>
+
+				<div class="grid gap-8 lg:grid-cols-12">
+					<article class="overflow-hidden border border-soft-grey bg-ivory dark:border-white/10 dark:bg-navy lg:col-span-12 lg:grid lg:grid-cols-12">
+						<div class="overflow-hidden bg-white lg:col-span-7">
 							<img
-								src={story.image}
-								alt={story.imageAlt}
+								src={featuredClient.image}
+								alt={featuredClient.imageAlt}
+								width="1280"
+								height="978"
 								loading="lazy"
-								class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+								decoding="async"
+								class="aspect-[16/10] h-full w-full object-cover object-top"
 							/>
 						</div>
-						<div class="flex flex-1 flex-col p-7 md:p-8">
-							<div>
-								<h2 class="text-2xl font-semibold tracking-tight text-primary-dark dark:text-dark-text">
-									{story.client}
-								</h2>
-								<ul class="mt-4 flex flex-wrap gap-2" aria-label={`${story.client} services`}>
-									{story.services.map((service) => (
-										<li class="rounded-full border border-[#E5E3DC] bg-[#F7F6F2] px-3 py-1 text-xs text-[#2A4D24] dark:border-dark-border dark:bg-dark-page dark:text-dark-text">
-											{service}
-										</li>
-									))}
-								</ul>
-								<dl class="mt-7 space-y-6">
-									<div>
-										<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">Client Profile</dt>
-										<dd class="mt-2 leading-7 text-text">{story.profile}</dd>
-									</div>
-									<div>
-										<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">The Challenge</dt>
-										<dd class="mt-2 leading-7 text-text">{story.challenge}</dd>
-									</div>
-									<div>
-										<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">What Waliya Did</dt>
-										<dd class="mt-2 leading-7 text-text">{story.solution}</dd>
-									</div>
-									<div>
-										<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">The Result</dt>
-										<dd class="mt-2 leading-7 text-text">{story.result}</dd>
-									</div>
-									<div class="rounded-lg bg-[#F7F6F2] p-4 dark:bg-gray-800">
-										<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">Key Results</dt>
-										<dd class="mt-3 grid grid-cols-2 gap-4">
-											{story.metrics.map((metric) => (
-												<div>
-													<p class="text-2xl font-bold text-[#3A6931] dark:text-green-500">
-														{metric.value}
-													</p>
-													<p class="mt-1 text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400">
-														{metric.label}
-													</p>
-												</div>
-											))}
-										</dd>
-									</div>
-								</dl>
+						<div class="flex flex-col items-start justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
+							<p class="waliya-eyebrow">Client project</p>
+							<h3 class="mt-3 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text sm:text-3xl">
+								{featuredClient.title}
+							</h3>
+							<p class="mt-4 leading-7 text-graphite dark:text-dark-text/80">{featuredClient.profile}</p>
+							<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+								<a
+									href={featuredClient.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									data-visit-website
+									class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									aria-label={`Visit ${featuredClient.title} website (opens in a new tab)`}
+								>
+									Visit website <span aria-hidden="true">↗</span>
+								</a>
+								<button
+									type="button"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									data-target={`drawer-${featuredClient.id}`}
+									aria-haspopup="dialog"
+									aria-controls={`drawer-${featuredClient.id}`}
+								>
+									View case study <span aria-hidden="true">→</span>
+								</button>
 							</div>
-							<a
-								href={story.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="mt-8 inline-flex w-fit items-center gap-2 border-b border-primary-green pb-1 text-sm font-semibold text-primary-green transition-colors hover:text-primary-dark dark:border-dark-green dark:text-dark-green dark:hover:text-dark-text"
-							>
-								Visit Website
-								<span aria-hidden="true">↗</span>
-							</a>
 						</div>
 					</article>
-				))
-			}
-		</div>
-	</section>
+
+					{
+						otherClients.map((client) => (
+							<article class="min-w-0 border-t border-soft-grey pt-4 dark:border-white/15 lg:col-span-4">
+								<div class="overflow-hidden bg-white dark:bg-navy">
+									<img
+										src={client.image}
+										alt={client.imageAlt}
+										width={client.imageWidth}
+										height={client.imageHeight}
+										loading="lazy"
+										decoding="async"
+										class="aspect-[16/10] w-full object-cover object-top"
+									/>
+								</div>
+								<div class="pt-4">
+									<p class="waliya-eyebrow">Client project</p>
+									<h3 class="mt-2 text-xl font-semibold tracking-tight text-navy dark:text-dark-text">
+										{client.title}
+									</h3>
+									<p class="mt-3 text-sm leading-6 text-graphite dark:text-dark-text/80">{client.profile}</p>
+									<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+										<a
+											href={client.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											data-visit-website
+											class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+											aria-label={`Visit ${client.title} website (opens in a new tab)`}
+										>
+											Visit website <span aria-hidden="true">↗</span>
+										</a>
+										<button
+											type="button"
+											class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+											data-target={`drawer-${client.id}`}
+											aria-haspopup="dialog"
+											aria-controls={`drawer-${client.id}`}
+										>
+											View case study <span aria-hidden="true">→</span>
+										</button>
+									</div>
+								</div>
+							</article>
+						))
+					}
+
+					<article class="flex flex-col overflow-hidden border border-soft-grey bg-ivory dark:border-white/10 dark:bg-navy lg:col-span-4">
+						<div class="overflow-hidden bg-[#080F20]">
+							<img
+								src="/images/svf-polymers-card.webp"
+								alt="SVF Polymers website screenshot"
+								width="1400"
+								height="875"
+								loading="lazy"
+								decoding="async"
+								class="aspect-[16/10] w-full object-cover object-top"
+							/>
+						</div>
+						<div class="flex flex-1 flex-col items-start justify-between gap-6 p-6 sm:p-8">
+							<div>
+								<p class="waliya-eyebrow">Client project</p>
+								<h3 class="mt-3 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text">SVF Polymers</h3>
+							</div>
+							<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+								<a
+									href="https://svf-polymers-v1.vercel.app/"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									aria-label="View SVF Polymers project preview (opens in a new tab)"
+								>
+									View project preview <span aria-hidden="true">↗</span>
+								</a>
+								<button
+									type="button"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+									data-target="drawer-svf-polymers"
+									aria-haspopup="dialog"
+									aria-controls="drawer-svf-polymers"
+									aria-label="View SVF Polymers case study"
+								>
+									View case study <span aria-hidden="true">→</span>
+								</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="overflow-hidden border border-[#1D4ED8]/35 bg-[#080F20] text-white lg:col-span-12">
+						<div class="grid md:grid-cols-12">
+							<div class="flex flex-col justify-between gap-10 p-6 sm:p-8 md:col-span-5 lg:p-10">
+								<div>
+									<p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22D3EE]">
+										Client project · Logo and website
+									</p>
+									<img
+										src="/images/datatechpoint/datapoint-logo-dark.svg"
+										alt="DataPoint Tech logo"
+										width="1196"
+										height="214"
+										loading="lazy"
+										decoding="async"
+										class="mt-7 h-auto w-full max-w-72"
+									/>
+									<h3 class="mt-8 text-2xl font-semibold tracking-tight text-white sm:text-3xl">DataPoint Tech</h3>
+									<p class="mt-3 text-xl font-medium leading-snug text-white sm:text-2xl">
+										Logo design and a complete website.
+									</p>
+									<p class="mt-5 leading-7 text-white/75">
+										Waliya designed the DataPoint Tech logo, designed the complete website and developed it.
+									</p>
+								</div>
+								<div>
+									<p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#22D3EE]">Confirmed deliverables</p>
+									<ul class="mt-4 grid gap-3 text-sm text-white/90 sm:grid-cols-2">
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>Logo Design</li>
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>Website Design</li>
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>Website Development</li>
+									</ul>
+									<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+										<a
+											href="https://www.datapointtech.com/"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="inline-flex min-h-10 items-center gap-2 border-b border-[#22D3EE] pb-1 text-sm font-semibold text-white transition-colors hover:text-[#22D3EE]"
+											aria-label="Visit DataPoint Tech website (opens in a new tab)"
+										>
+											Visit website <span aria-hidden="true">↗</span>
+										</a>
+										<button
+											type="button"
+											class="inline-flex min-h-10 items-center gap-2 border-b border-white/40 pb-1 text-sm font-semibold text-white transition-colors hover:border-[#22D3EE] hover:text-[#22D3EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE]"
+											data-target="drawer-datapoint-tech"
+											aria-haspopup="dialog"
+											aria-controls="drawer-datapoint-tech"
+											aria-label="View DataPoint Tech case study"
+										>
+											View case study <span aria-hidden="true">→</span>
+										</button>
+									</div>
+								</div>
+							</div>
+							<figure class="min-w-0 bg-[#080F20] p-3 sm:p-5 md:col-span-7">
+								<figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium text-white/70">
+									<span>Homepage</span>
+									<span class="text-[#22D3EE]">Responsive visual preview</span>
+								</figcaption>
+								<picture>
+									<source
+										media="(max-width: 767px)"
+										srcset="/images/datatechpoint/datapointtech-home-mobile-card.webp"
+									/>
+									<img
+										src="/images/datatechpoint/datapointtech-home-card.webp"
+										alt="DataPoint Tech homepage design screenshot"
+										width="1400"
+										height="875"
+										loading="lazy"
+										decoding="async"
+										class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+									/>
+								</picture>
+							</figure>
+						</div>
+
+						<div class="border-t border-white/10 bg-[#080F20] px-6 py-7 sm:px-8 sm:py-9 lg:px-10">
+							<p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#22D3EE]">Selected website sections</p>
+							<div class="mt-5 grid gap-5 md:grid-cols-2">
+								<figure class="min-w-0">
+									<picture class="block overflow-hidden border border-white/10 bg-[#080F20]">
+										<source
+											media="(max-width: 767px)"
+											srcset="/images/datatechpoint/datapointtech-about-mobile-card.webp"
+										/>
+										<img
+											src="/images/datatechpoint/datapointtech-about-card.webp"
+											alt="DataPoint Tech About page design screenshot"
+											width="1400"
+											height="875"
+											loading="lazy"
+											decoding="async"
+											class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+										/>
+									</picture>
+									<figcaption class="mt-3 text-sm font-medium text-white/80">About</figcaption>
+								</figure>
+								<figure class="min-w-0">
+									<picture class="block overflow-hidden border border-white/10 bg-[#080F20]">
+										<source
+											media="(max-width: 767px)"
+											srcset="/images/datatechpoint/datapointtech-services-mobile-card.webp"
+										/>
+										<img
+											src="/images/datatechpoint/datapointtech-services-card.webp"
+											alt="DataPoint Tech Services page design screenshot"
+											width="1400"
+											height="875"
+											loading="lazy"
+											decoding="async"
+											class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+										/>
+									</picture>
+									<figcaption class="mt-3 text-sm font-medium text-white/80">Services</figcaption>
+								</figure>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="border-t border-soft-grey bg-ivory py-16 dark:border-white/10 dark:bg-navy md:py-20" aria-labelledby="owned-ventures-heading">
+			<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="waliya-eyebrow">Owned ventures</p>
+					<h2 id="owned-ventures-heading" class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text">
+						Built within Waliya.
+					</h2>
+				</div>
+				<article class="border-t border-gold pt-5 lg:col-span-7 lg:col-start-6">
+					<figure class="mb-6 overflow-hidden border border-soft-grey bg-white dark:border-white/10 dark:bg-navy">
+						<img
+							src="/images/catering-waliya-preview.webp"
+							alt="Waliya Catering website homepage"
+							width="1400"
+							height="788"
+							loading="lazy"
+							decoding="async"
+							class="aspect-[16/9] w-full object-cover object-top"
+						/>
+					</figure>
+					<p class="text-sm font-semibold text-gold-hover dark:text-gold">Waliya-owned venture</p>
+					<div class="mt-3 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+						<div>
+							<h3 class="text-2xl font-semibold tracking-tight text-navy dark:text-dark-text">Waliya Catering</h3>
+							<p class="mt-3 max-w-2xl leading-7 text-graphite dark:text-dark-text/80">
+								An internally developed Waliya venture, presented separately from external client projects.
+							</p>
+						</div>
+						<div class="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+							<a
+								href="https://catering.waliya.in/"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-10 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+								aria-label="Visit Waliya Catering website (opens in a new tab)"
+							>
+								Visit venture <span aria-hidden="true">↗</span>
+							</a>
+							<button
+								type="button"
+								class="inline-flex min-h-10 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+								data-target="drawer-waliya-catering"
+								aria-haspopup="dialog"
+								aria-controls="drawer-waliya-catering"
+								aria-label="View Waliya Catering venture story"
+							>
+								View venture story <span aria-hidden="true">→</span>
+							</button>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		{clients.map((client) => <ClientDrawer client={client} />)}
+		<DataPointDrawer />
+		<SVFPolymersDrawer />
+		<WaliyaCateringDrawer />
+	</div>
 </BaseLayout>
+
+<script>
+	const setupClientDrawers = () => {
+		const page = document.querySelector<HTMLElement>("[data-client-stories]");
+		if (!page || page.dataset.drawersBound === "true") return;
+		page.dataset.drawersBound = "true";
+
+		let activeDrawer: HTMLElement | null = null;
+		let returnFocus: HTMLElement | null = null;
+		let previousBodyOverflow = "";
+		let closeTimer: number | undefined;
+
+		page.querySelectorAll<HTMLAnchorElement>("[data-visit-website]").forEach((link) => {
+			link.addEventListener("click", (event) => {
+				event.stopPropagation();
+			});
+		});
+
+		const closeDrawer = (drawer: HTMLElement) => {
+			drawer.classList.remove("open");
+			window.clearTimeout(closeTimer);
+			closeTimer = window.setTimeout(() => {
+				drawer.hidden = true;
+				if (activeDrawer !== drawer) return;
+				activeDrawer = null;
+				document.body.style.overflow = previousBodyOverflow;
+				returnFocus?.focus();
+				returnFocus = null;
+			}, 300);
+		};
+
+		page.querySelectorAll<HTMLButtonElement>("[data-target]").forEach((button) => {
+			button.addEventListener("click", () => {
+				const targetId = button.dataset.target;
+				const drawer = targetId ? document.getElementById(targetId) : null;
+				if (!(drawer instanceof HTMLElement) || !page.contains(drawer)) {
+					console.error("Unable to find the requested client story drawer.", targetId);
+					return;
+				}
+
+				if (activeDrawer && activeDrawer !== drawer) {
+					activeDrawer.hidden = true;
+					activeDrawer.classList.remove("open");
+				} else if (!activeDrawer) {
+					previousBodyOverflow = document.body.style.overflow;
+				}
+
+				window.clearTimeout(closeTimer);
+				activeDrawer = drawer;
+				returnFocus = button;
+				document.body.style.overflow = "hidden";
+				drawer.hidden = false;
+				requestAnimationFrame(() => {
+					drawer.classList.add("open");
+					drawer.querySelector<HTMLButtonElement>("[data-drawer-close]:not([tabindex='-1'])")?.focus();
+				});
+			});
+		});
+
+		page.querySelectorAll<HTMLElement>("[data-client-drawer]").forEach((drawer) => {
+			drawer.addEventListener("click", (event) => {
+				if (
+					event.target instanceof Element &&
+					event.target.closest("[data-drawer-close]")
+				) {
+					closeDrawer(drawer);
+				}
+			});
+
+			drawer.addEventListener("keydown", (event) => {
+				if (event.key === "Escape") {
+					event.preventDefault();
+					closeDrawer(drawer);
+					return;
+				}
+
+				if (event.key !== "Tab") return;
+				const focusable = Array.from(
+					drawer.querySelectorAll<HTMLElement>(
+						'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
+					),
+				);
+				if (focusable.length === 0) {
+					event.preventDefault();
+					return;
+				}
+				const first = focusable[0];
+				const last = focusable[focusable.length - 1];
+				if (event.shiftKey && document.activeElement === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && document.activeElement === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			});
+		});
+
+		document.addEventListener(
+			"astro:before-swap",
+			() => {
+				window.clearTimeout(closeTimer);
+				if (activeDrawer) {
+					activeDrawer.classList.remove("open");
+					activeDrawer.hidden = true;
+					activeDrawer = null;
+				}
+				document.body.style.overflow = previousBodyOverflow;
+				returnFocus = null;
+			},
+			{ once: true },
+		);
+	};
+
+	document.addEventListener("astro:page-load", setupClientDrawers);
+	setupClientDrawers();
+</script>

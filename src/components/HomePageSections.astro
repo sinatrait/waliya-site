@@ -1,0 +1,436 @@
+---
+import { withTrailingSlash } from "../utils/url";
+import PrimaryButton from "./PrimaryButton.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+const isArabic = Astro.url.pathname.startsWith("/ar");
+
+const capabilities = [
+	{
+		title: "Professional website design",
+		titleAr: "تصميم احترافي للمواقع",
+		description: "A considered visual system that communicates what your business does with clarity.",
+		descriptionAr: "تصميم مدروس يوضح ما يقدمه عملك بأسلوب واضح.",
+	},
+	{
+		title: "Responsive development",
+		titleAr: "تطوير متجاوب",
+		description: "Layouts and interactions designed to work across phones, tablets, and desktops.",
+		descriptionAr: "تنسيقات وتفاعلات تعمل على الهواتف والأجهزة اللوحية والحواسيب.",
+	},
+	{
+		title: "Usable customer journeys",
+		titleAr: "مسارات استخدام واضحة",
+		description: "Information and navigation structured to help visitors find their next step.",
+		descriptionAr: "تنظيم للمعلومات والتنقل يساعد الزوار على الوصول إلى خطوتهم التالية.",
+	},
+	{
+		title: "Business-focused experiences",
+		titleAr: "تجارب رقمية تخدم الأعمال",
+		description: "Content and page structure aligned with your audience and business priorities.",
+		descriptionAr: "محتوى وبنية صفحات تتوافق مع جمهورك وأولويات عملك.",
+	},
+	{
+		title: "Performance and maintainability",
+		titleAr: "الأداء وسهولة الصيانة",
+		description: "A practical foundation built with speed, clarity, and future updates in mind.",
+		descriptionAr: "أساس عملي يراعي السرعة والوضوح وإمكانية التحديث مستقبلاً.",
+	},
+];
+
+const projects = [
+	{
+		number: "01",
+		name: "The United Trust",
+		image: "/images/united-trust.webp",
+		imageAlt: "The United Trust homepage",
+		imageAltAr: "الصفحة الرئيسية لموقع The United Trust",
+		width: "1280",
+		height: "800",
+		summary: "A website project for The United Trust.",
+		summaryAr: "مشروع موقع إلكتروني لـ The United Trust.",
+		url: "https://www.theunitedtrust.in/",
+	},
+	{
+		number: "02",
+		name: "The United Group",
+		image: "/images/united-group.webp",
+		imageAlt: "The United Group homepage",
+		imageAltAr: "الصفحة الرئيسية لموقع The United Group",
+		width: "1280",
+		height: "978",
+		summary: "A corporate website project for The United Group.",
+		summaryAr: "مشروع موقع إلكتروني مؤسسي لـ The United Group.",
+		url: "https://www.theunitedgroup.co.in/",
+	},
+	{
+		number: "03",
+		name: "Soulax",
+		image: "/images/soulax.webp",
+		imageAlt: "Soulax homepage",
+		imageAltAr: "الصفحة الرئيسية لموقع Soulax",
+		width: "1280",
+		height: "880",
+		summary: "A website project presenting Soulax’s technology capabilities and applications.",
+		summaryAr: "مشروع موقع إلكتروني يعرض قدرات Soulax التقنية وتطبيقاتها.",
+		url: "https://www.soulax.io/",
+	},
+	{
+		number: "04",
+		name: "Aleena Mansur",
+		image: "/images/aleena-mansur.webp",
+		imageAlt: "Aleena Mansur website",
+		imageAltAr: "موقع Aleena Mansur",
+		width: "1280",
+		height: "1095",
+		summary: "A personal website project presenting Aleena Mansur’s racing profile and stated ambitions.",
+		summaryAr: "مشروع موقع شخصي يعرض ملف Aleena Mansur في السباقات وطموحاتها المعلنة.",
+		url: "https://www.aleenamansur.com/",
+	},
+	{
+		number: "05",
+		name: "SVF Polymers",
+		image: "",
+		imageAlt: "",
+		imageAltAr: "",
+		width: "0",
+		height: "0",
+		summary: "",
+		summaryAr: "",
+		url: "https://svf-polymers-v1.vercel.app/",
+	},
+];
+
+const principles = [
+	{
+		title: "Understand the business",
+		titleAr: "فهم طبيعة العمل",
+		description: "Start with the context, audience, and priorities behind the request.",
+		descriptionAr: "نبدأ بفهم السياق والجمهور والأولويات وراء احتياجك.",
+	},
+	{
+		title: "Shape the right response",
+		titleAr: "تحديد الحل المناسب",
+		description: "Turn business needs into a clear and practical digital direction.",
+		descriptionAr: "نحوّل احتياجات العمل إلى توجه رقمي واضح وعملي.",
+	},
+	{
+		title: "Execute with care",
+		titleAr: "تنفيذ مدروس",
+		description: "Bring design, content, and development together with intent.",
+		descriptionAr: "نجمع التصميم والمحتوى والتطوير ضمن تنفيذ هادف.",
+	},
+	{
+		title: "Build for what comes next",
+		titleAr: "الاستعداد للخطوة التالية",
+		description: "Create a useful foundation that can evolve with the business.",
+		descriptionAr: "نبني أساساً مفيداً يمكن أن يتطور مع نمو العمل.",
+	},
+];
+
+const homeHref = (path: string) =>
+	withTrailingSlash(isArabic ? `/ar${path}` : path);
+const featuredProject = projects[0];
+const otherProjects = projects.slice(1);
+---
+
+<section class="bg-warm-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+		<div class="lg:col-span-5">
+			<SectionHeading
+				eyebrow={isArabic ? "عن واليا" : "A business-first approach"}
+				title={
+					isArabic
+						? "حضور رقمي يبدأ بفهم عملك."
+						: "A digital presence begins with understanding your business."
+				}
+			/>
+		</div>
+		<div class="space-y-5 text-base leading-8 text-graphite dark:text-dark-text/80 lg:col-span-6 lg:col-start-7 lg:pt-2">
+			<p>
+				{
+					isArabic
+						? "لكل عمل أولوياته وطريقته في التواصل مع عملائه. نبدأ بفهم ما يحتاجه عملك من حضوره الرقمي، ثم نحوّل ذلك إلى مواقع وتجارب رقمية واضحة ومفيدة."
+						: "Every business has its own priorities and way of connecting with customers. We start by understanding what your business needs from its digital presence, then shape that into clear, useful websites and experiences."
+				}
+			</p>
+			<p>
+				{
+					isArabic
+						? "فالهدف ليس إنشاء موقع فحسب، بل بناء تجربة تساعد العملاء على فهم ما تقدمه والتفاعل معه ومعرفة الخطوة التالية."
+						: "The aim is more than putting a website online. It is to create a digital experience that helps customers understand what you offer, engage with it, and find a clear next step."
+				}
+			</p>
+		</div>
+	</div>
+</section>
+
+<section id="capabilities" class="bg-navy py-16 text-white dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-10 lg:grid-cols-12 lg:gap-16">
+		<div class="lg:col-span-5">
+			<p class="waliya-eyebrow text-gold">
+				{isArabic ? "قدرتنا الأساسية" : "Core capability"}
+			</p>
+			<h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+				{isArabic ? "تصميم وتطوير المواقع" : "Web Design & Development"}
+			</h2>
+			<p class="mt-5 max-w-xl leading-7 text-white/80">
+				{
+					isArabic
+						? "نبني مواقع مهنية ومتجاوبة تجمع بين سهولة الاستخدام وأهداف العمل، لتقدم تجربة رقمية واضحة وقابلة للتطوير."
+						: "We build professional, responsive websites that bring usability and business objectives together in a clear digital experience designed to be maintained and improved."
+				}
+			</p>
+			<a
+				href={homeHref("/services")}
+				class="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-gold pb-1 text-sm font-semibold text-white transition-colors hover:text-gold"
+			>
+				{isArabic ? "تعرّف على خدماتنا" : "Explore our services"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</a>
+		</div>
+
+		<ul class="grid gap-x-8 lg:col-span-6 lg:col-start-7">
+			{
+				capabilities.map((capability, index) => (
+					<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-white/20 py-5 sm:grid-cols-[3rem_minmax(0,1fr)]">
+						<span class="pt-1 text-xs font-semibold tracking-[0.14em] text-gold">
+							{String(index + 1).padStart(2, "0")}
+						</span>
+						<div>
+							<h3 class="text-lg font-semibold text-white">
+								{isArabic ? capability.titleAr : capability.title}
+							</h3>
+							<p class="mt-1 text-sm leading-6 text-white/75">
+								{isArabic ? capability.descriptionAr : capability.description}
+							</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<section id="selected-work" class="bg-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container">
+		<div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+			<SectionHeading
+				eyebrow={isArabic ? "مشاريع مختارة" : "Selected client projects"}
+				title={isArabic ? "مشاريع مواقع لاحتياجات متنوعة." : "Website projects for varied client needs."}
+				description={
+					isArabic
+						? "نماذج من مشاريع المواقع ضمن أعمال واليا لعملائها."
+						: "A selection of website projects from Waliya’s client portfolio."
+				}
+			/>
+			<a
+				href={homeHref("/client-stories")}
+				class="inline-flex shrink-0 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+			>
+				{isArabic ? "كل قصص العملاء" : "All client stories"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</a>
+		</div>
+
+		<article class="mt-10 grid overflow-hidden border border-soft-grey bg-warm-ivory dark:border-white/10 dark:bg-navy md:grid-cols-12">
+			<div class="overflow-hidden bg-white md:col-span-7">
+				<img
+					src={featuredProject.image}
+					alt={isArabic ? featuredProject.imageAltAr : featuredProject.imageAlt}
+					width={featuredProject.width}
+					height={featuredProject.height}
+					loading="lazy"
+					decoding="async"
+					class="aspect-[16/10] h-full w-full object-cover object-top"
+				/>
+			</div>
+			<div class="flex flex-col items-start justify-center p-6 sm:p-8 md:col-span-5 md:p-10">
+				<p class="waliya-eyebrow">{isArabic ? "مشروع عميل" : "Client project"}</p>
+				<h3 class="mt-4 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text md:text-3xl" dir="ltr">
+					{featuredProject.name}
+				</h3>
+				<p class="mt-4 leading-7 text-graphite dark:text-dark-text/80">
+					{isArabic ? featuredProject.summaryAr : featuredProject.summary}
+				</p>
+				<a
+					href={featuredProject.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					dir="auto"
+					class="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+					aria-label={
+						isArabic
+							? "زيارة موقع The United Trust، يفتح في علامة تبويب جديدة"
+							: "Visit The United Trust website (opens in a new tab)"
+					}
+				>
+					{isArabic ? "زيارة الموقع" : "Visit website"}
+					<span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</article>
+
+		<div class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+			{
+				otherProjects.map((project) => (
+					<article class="min-w-0 border-t border-soft-grey pt-4 dark:border-white/15">
+						{project.image ? (
+							<div class="aspect-[16/10] overflow-hidden bg-navy dark:bg-dark-navy">
+								<img
+									src={project.image}
+									alt={isArabic ? project.imageAltAr : project.imageAlt}
+									width={project.width}
+									height={project.height}
+									loading="lazy"
+									decoding="async"
+									class="h-full w-full object-cover object-top"
+								/>
+							</div>
+						) : (
+							<div class="flex aspect-[16/10] flex-col justify-between bg-navy p-5 text-white dark:bg-dark-navy">
+								<p class="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+									{isArabic ? "مشروع عميل" : "Client project"}
+								</p>
+								<p class="text-3xl font-semibold tracking-tight" dir="ltr">SVF Polymers</p>
+							</div>
+						)}
+						<div class="pt-4">
+							<p class="waliya-eyebrow">{isArabic ? "مشروع عميل" : "Client project"}</p>
+							<h3 class="mt-2 text-xl font-semibold tracking-tight text-navy dark:text-dark-text" dir="ltr">
+								{project.name}
+							</h3>
+							{project.summary && (
+								<p class="mt-2 text-sm leading-6 text-graphite dark:text-dark-text/80">
+									{isArabic ? project.summaryAr : project.summary}
+								</p>
+							)}
+							<a
+								href={project.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								dir="auto"
+								class="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+								aria-label={
+									isArabic
+										? `زيارة موقع ${project.name}، يفتح في علامة تبويب جديدة`
+										: `Visit ${project.name} (opens in a new tab)`
+								}
+							>
+								{isArabic ? "زيارة الموقع" : "Visit project"}
+								<span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<section id="owned-ventures" class="bg-warm-ivory py-16 dark:bg-navy md:py-20">
+	<div class="waliya-container">
+		<div class="grid gap-8 border-y border-soft-grey py-8 dark:border-white/15 md:grid-cols-12 md:gap-12 md:py-10">
+			<div class="md:col-span-4">
+				<p class="waliya-eyebrow">{isArabic ? "مشاريع مملوكة" : "Owned ventures"}</p>
+				<h2 class="mt-4 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text md:text-3xl">
+					{isArabic ? "مساحة لمشاريع واليا الخاصة." : "Room for Waliya’s own ventures."}
+				</h2>
+			</div>
+			<div class="md:col-span-7 md:col-start-6">
+				<p class="max-w-2xl leading-7 text-graphite dark:text-dark-text/80">
+					{
+						isArabic
+							? "واليا كاترينغ مشروع مملوك لواليا، ويُعرض هنا بشكل مستقل عن المشاريع المنفذة لعملاء خارجيين."
+							: "Waliya Catering is an owned Waliya venture, presented separately from the projects delivered for external clients."
+					}
+				</p>
+				<div class="mt-6 flex flex-col justify-between gap-4 border-t border-soft-grey pt-5 dark:border-white/15 sm:flex-row sm:items-end">
+					<h3 class="text-2xl font-semibold tracking-tight text-navy dark:text-dark-text" dir="ltr">
+						Waliya Catering
+					</h3>
+					<a
+						href="https://catering.waliya.in/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-11 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+					>
+						{isArabic ? "استكشف المشروع" : "Explore the venture"}
+						<span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="bg-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-10 lg:grid-cols-12 lg:gap-14">
+		<div class="lg:col-span-5">
+			<SectionHeading
+				eyebrow={isArabic ? "فلسفتنا في العمل" : "How we build"}
+				title={
+					isArabic
+						? "فهمٌ عميق. تنفيذٌ مدروس. قيمةٌ تدوم."
+						: "Understand deeply. Execute thoughtfully. Build lasting value."
+				}
+				description={
+					isArabic
+						? "نؤمن أن الحل الرقمي المفيد يبدأ بالإنصات لاحتياجات العمل، ثم تحويلها إلى تجربة عملية تخدم الحاضر وتستعد لما بعده."
+						: "A useful digital solution starts by understanding the business, then translating that context into practical work that serves today and can adapt for what comes next."
+				}
+			/>
+		</div>
+		<ol class="grid gap-x-8 lg:col-span-6 lg:col-start-7 sm:grid-cols-2">
+			{
+				principles.map((principle, index) => (
+					<li class="border-t border-soft-grey py-5 dark:border-white/15">
+						<p class="text-xs font-semibold tracking-[0.14em] text-gold-hover dark:text-gold">
+							{String(index + 1).padStart(2, "0")}
+						</p>
+						<h3 class="mt-3 text-lg font-semibold text-navy dark:text-dark-text">
+							{isArabic ? principle.titleAr : principle.title}
+						</h3>
+						<p class="mt-2 text-sm leading-6 text-graphite dark:text-dark-text/75">
+							{isArabic ? principle.descriptionAr : principle.description}
+						</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<section class="bg-navy py-16 text-white dark:bg-dark-navy md:py-20">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+		<div class="lg:col-span-8">
+			<p class="waliya-eyebrow text-gold">
+				{isArabic ? "الخطوة التالية" : "Start a conversation"}
+			</p>
+			<h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+				{
+					isArabic
+						? "أخبرنا بما يحتاجه عملك."
+						: "Tell us what your business needs next."
+				}
+			</h2>
+			<p class="mt-4 max-w-2xl leading-7 text-white/80">
+				{
+					isArabic
+						? "شاركنا فكرتك أو التحدي الذي تعمل على حله أو الموقع الذي تخطط له."
+						: "Share an idea, a challenge you are working through, or the website you are planning."
+				}
+			</p>
+		</div>
+		<div class="lg:col-span-4 lg:justify-self-end">
+			<PrimaryButton
+				href={homeHref("/contact")}
+				locale={isArabic ? "ar" : "en"}
+				class="w-full sm:w-auto"
+			>
+				{isArabic ? "تواصل مع واليا" : "Discuss your requirements"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</PrimaryButton>
+		</div>
+	</div>
+</section>

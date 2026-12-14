@@ -1,115 +1,534 @@
 ---
 import BaseLayoutRTL from "../../layouts/BaseLayoutRTL.astro";
+import ClientDrawer from "../../components/ClientDrawer.astro";
+import DataPointDrawer from "../../components/DataPointDrawer.astro";
+import SVFPolymersDrawer from "../../components/SVFPolymersDrawer.astro";
+import WaliyaCateringDrawer from "../../components/WaliyaCateringDrawer.astro";
 
-const stories = [
+const clients = [
 	{
-		client: "The United Trust",
-		image: "/images/united-trust.jpg",
-		imageAlt: "The United Trust homepage",
+		id: "united-group",
+		title: "The United Group",
+		image: "/images/united-group.webp",
+		imageAlt: "الصفحة الرئيسية لموقع The United Group",
+		imageWidth: "1280",
+		imageHeight: "978",
+		tags: ["مشروع موقع إلكتروني"],
+		profile: "مشروع موقع إلكتروني مؤسسي لـ The United Group.",
 		challenge:
-			"تقديم عقود من العمل الخيري المتنوع (التعليم، الصحة، الإسكان) بطريقة موثوقة ومنظمة للجهات المانحة.",
-		action:
-			"تصميم وتطوير موقع شامل ينظم المبادرات المختلفة ويبرز الشهادات ويعكس حجم تأثيرهم.",
-		result: "حضور إلكتروني احترافي يعكس مصداقية المؤسسة.",
-		url: "https://www.theunitedtrust.in/",
-	},
-	{
-		client: "The United Group",
-		image: "/images/united-group.jpg",
-		imageAlt: "The United Group homepage",
-		challenge:
-			"إنشاء حضور رقمي يعكس حجم شركة متعددة القطاعات (التمويل، البنية التحتية، التجارة).",
-		action:
-			"بناء موقع هيكلي يوضح الأقسام المختلفة ويعزز قيم النزاهة والتميز.",
-		result: "موقع يعمل كمركز موثوق للعمليات المتنوعة للشركة.",
+			"تركز قصة المشروع على عرض المؤسسة ومجالات أعمالها عبر موقع إلكتروني مؤسسي.",
+		action: "تولّى فريق واليا أعمال تصميم الموقع أو تطويره ضمن نطاق المشروع.",
+		result: "يعرض الموقع المكتمل معلومات عن The United Group بصيغة مؤسسية.",
 		url: "https://www.theunitedgroup.co.in/",
 	},
 	{
-		client: "Soulax",
-		image: "/images/soulax.jpg",
-		imageAlt: "Soulax homepage",
+		id: "united-trust",
+		title: "The United Trust",
+		image: "/images/united-trust.webp",
+		imageAlt: "الصفحة الرئيسية لموقع The United Trust",
+		imageWidth: "1280",
+		imageHeight: "800",
+		tags: ["مشروع موقع إلكتروني"],
+		profile: "مشروع موقع إلكتروني لـ The United Trust.",
 		challenge:
-			"ترجمة القدرات التقنية المعقدة (الذكاء الاصطناعي وإنترنت الأشياء) إلى رسائل واضحة تركز على النتائج.",
-		action:
-			"تطوير موقع حديث يعتمد على التطبيقات الواقعية والنتائج القابلة للقياس.",
-		result: "حضور رقمي راقٍ يدعم جهود المبيعات والشراكات.",
+			"تركز قصة المشروع على عرض معلومات عن المؤسسة عبر موقعها الإلكتروني.",
+		action: "تولّى فريق واليا أعمال تصميم الموقع أو تطويره ضمن نطاق المشروع.",
+		result: "يعرض الموقع المكتمل معلومات عن المؤسسة وأعمالها.",
+		url: "https://www.theunitedtrust.in/",
+	},
+	{
+		id: "soulax",
+		title: "Soulax",
+		image: "/images/soulax.webp",
+		imageAlt: "الصفحة الرئيسية لموقع Soulax",
+		imageWidth: "1280",
+		imageHeight: "880",
+		tags: ["مشروع موقع إلكتروني"],
+		profile: "مشروع موقع إلكتروني يعرض قدرات Soulax التقنية وتطبيقاتها.",
+		challenge:
+			"تركز قصة المشروع على عرض قدرات Soulax التقنية وتطبيقاتها عبر موقعها الإلكتروني.",
+		action: "تولّى فريق واليا أعمال تصميم الموقع أو تطويره ضمن نطاق المشروع.",
+		result: "يعرض الموقع قدرات Soulax التقنية وتطبيقاتها.",
 		url: "https://www.soulax.io/",
 	},
 	{
-		client: "Aleena Mansur",
-		image: "/images/aleena-mansur.jpg",
-		imageAlt: "Aleena Mansur homepage",
+		id: "aleena-mansur",
+		title: "Aleena Mansur",
+		image: "/images/aleena-mansur.webp",
+		imageAlt: "الصفحة الرئيسية لموقع Aleena Mansur",
+		imageWidth: "1280",
+		imageHeight: "1095",
+		tags: ["مشروع موقع إلكتروني"],
+		profile: "مشروع موقع شخصي يعرض ملف Aleena Mansur في السباقات وطموحاتها المعلنة.",
 		challenge:
-			"بناء علامة تجارية شخصية عالية الطاقة تعكس رياضة السوبركروس وتجذب الرعاة.",
-		action:
-			"تصميم موقع ديناميكي وجذاب يعرض مسيرتها المهنية وإنجازاتها.",
-		result: "مركز علامة تجارية قوي يجذب الرعاة والاهتمام الإعلامي.",
+			"تركز قصة المشروع على عرض ملف Aleena Mansur وطموحاتها المعلنة عبر موقعها الشخصي.",
+		action: "تولّى فريق واليا أعمال تصميم الموقع أو تطويره ضمن نطاق المشروع.",
+		result: "يعرض الموقع ملف Aleena Mansur في السباقات وطموحاتها المعلنة.",
 		url: "https://www.aleenamansur.com/",
 	},
 ];
+
+const [featuredClient, ...otherClients] = clients;
 ---
 
 <BaseLayoutRTL
-	title="قصص النجاح"
-	description="أمثلة على كيفية مساعدة المؤسسات على بناء حضور رقمي موثوق."
+	title="مشاريع المواقع وقصص العملاء"
+	description="استكشف نماذج من مشاريع المواقع لعملاء واليا، من بينهم The United Group وThe United Trust وSoulax وAleena Mansur وSVF Polymers وDataPoint Tech."
 >
-	<section class="mx-auto max-w-7xl px-6 py-20 md:py-28">
-		<div class="max-w-3xl">
-			<p class="text-sm font-semibold tracking-[0.16em] text-primary-green dark:text-dark-green">
-				واليا
-			</p>
-			<h1 class="mt-4 text-4xl font-semibold leading-relaxed tracking-tight text-primary-dark dark:text-dark-text md:text-5xl">
-				قصص النجاح
-			</h1>
-			<p class="mt-5 text-lg leading-8 text-text">
-				أمثلة توضيحية - تمثل نوعية العمل الذي نقوم به. سيتم تحديث قصص العملاء فور اكتمال المشاريع.
-			</p>
-		</div>
+	<div data-client-stories>
+		<section class="border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy">
+			<div class="waliya-container py-16 md:py-24">
+				<div class="max-w-4xl">
+					<p class="waliya-eyebrow">قصص العملاء</p>
+					<h1 class="mt-5 text-4xl font-semibold leading-[1.4] tracking-tight text-navy dark:text-dark-text sm:text-5xl md:text-6xl">
+						أعمال رقمية تبدأ بالاهتمام بكل تفصيل.
+					</h1>
+					<p class="mt-6 max-w-2xl text-lg leading-8 text-graphite dark:text-dark-text/80">
+						نماذج من مشاريع عملاء صُممت حول هوية كل مؤسسة وجمهورها واحتياجاتها.
+					</p>
+				</div>
+			</div>
+		</section>
 
-		<div class="mt-12 grid gap-6 md:grid-cols-2">
-			{
-				stories.map((story) => (
-					<article class="group flex flex-col overflow-hidden border border-border bg-white dark:bg-dark-surface">
-						<div class="h-56 overflow-hidden border-b border-border">
+		<section class="bg-warm-ivory py-16 dark:bg-dark-navy md:py-24" aria-labelledby="client-projects-heading">
+			<div class="waliya-container">
+				<div class="mb-10 max-w-3xl">
+					<p class="waliya-eyebrow">مشاريع مختارة لعملاء</p>
+					<h2 id="client-projects-heading" class="mt-4 text-3xl font-semibold leading-[1.4] tracking-tight text-navy dark:text-dark-text md:text-5xl">
+						أعمال لمؤسسات وقطاعات متنوعة.
+					</h2>
+				</div>
+
+				<div class="grid gap-8 lg:grid-cols-12">
+					<article class="overflow-hidden border border-soft-grey bg-ivory dark:border-white/10 dark:bg-navy lg:col-span-12 lg:grid lg:grid-cols-12">
+						<div class="overflow-hidden bg-white lg:col-span-7">
 							<img
-								src={story.image}
-								alt={story.imageAlt}
+								src={featuredClient.image}
+								alt={featuredClient.imageAlt}
+								width="1280"
+								height="978"
 								loading="lazy"
-								class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+								decoding="async"
+								class="aspect-[16/10] h-full w-full object-cover object-top"
 							/>
 						</div>
-						<div class="flex flex-1 flex-col p-7 md:p-8">
-							<h2 class="text-2xl font-semibold tracking-tight text-primary-dark dark:text-dark-text" dir="ltr">
-								{story.client}
-							</h2>
-							<dl class="mt-7 space-y-6">
+						<div class="flex flex-col items-start justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
+							<p class="waliya-eyebrow">مشروع عميل</p>
+							<h3 class="mt-3 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text sm:text-3xl" dir="ltr">
+								{featuredClient.title}
+							</h3>
+							<p class="mt-4 leading-7 text-graphite dark:text-dark-text/80">{featuredClient.profile}</p>
+							<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+								<a
+									href={featuredClient.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									data-visit-website
+									dir="ltr"
+									class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									aria-label={`زيارة موقع ${featuredClient.title} (يفتح في علامة تبويب جديدة)`}
+								>
+									زيارة الموقع <span aria-hidden="true">↗</span>
+								</a>
+								<button
+									type="button"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									data-target={`drawer-${featuredClient.id}`}
+									aria-haspopup="dialog"
+									aria-controls={`drawer-${featuredClient.id}`}
+								>
+									عرض قصة المشروع <span aria-hidden="true">←</span>
+								</button>
+							</div>
+						</div>
+					</article>
+
+					{
+						otherClients.map((client) => (
+							<article class="min-w-0 border-t border-soft-grey pt-4 dark:border-white/15 lg:col-span-4">
+								<div class="overflow-hidden bg-white dark:bg-navy">
+									<img
+										src={client.image}
+										alt={client.imageAlt}
+										width={client.imageWidth}
+										height={client.imageHeight}
+										loading="lazy"
+										decoding="async"
+										class="aspect-[16/10] w-full object-cover object-top"
+									/>
+								</div>
+								<div class="pt-4">
+									<p class="waliya-eyebrow">مشروع عميل</p>
+									<h3 class="mt-2 text-xl font-semibold tracking-tight text-navy dark:text-dark-text" dir="ltr">
+										{client.title}
+									</h3>
+									<p class="mt-3 text-sm leading-7 text-graphite dark:text-dark-text/80">{client.profile}</p>
+									<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+										<a
+											href={client.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											data-visit-website
+											dir="ltr"
+											class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+											aria-label={`زيارة موقع ${client.title} (يفتح في علامة تبويب جديدة)`}
+										>
+											زيارة الموقع <span aria-hidden="true">↗</span>
+										</a>
+										<button
+											type="button"
+											class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+											data-target={`drawer-${client.id}`}
+											aria-haspopup="dialog"
+											aria-controls={`drawer-${client.id}`}
+										>
+											عرض قصة المشروع <span aria-hidden="true">←</span>
+										</button>
+									</div>
+								</div>
+							</article>
+						))
+					}
+
+					<article class="flex flex-col overflow-hidden border border-soft-grey bg-ivory dark:border-white/10 dark:bg-navy lg:col-span-4">
+						<div class="overflow-hidden bg-[#080F20]">
+							<img
+								src="/images/svf-polymers-card.webp"
+								alt="لقطة لموقع SVF Polymers"
+								width="1400"
+								height="875"
+								loading="lazy"
+								decoding="async"
+								class="aspect-[16/10] w-full object-cover object-top"
+							/>
+						</div>
+						<div class="flex flex-1 flex-col items-start justify-between gap-6 p-6 sm:p-8">
+							<div>
+								<p class="waliya-eyebrow">مشروع عميل</p>
+								<h3 class="mt-3 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text" dir="ltr">
+									SVF Polymers
+								</h3>
+							</div>
+							<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+								<a
+									href="https://svf-polymers-v1.vercel.app/"
+									target="_blank"
+									rel="noopener noreferrer"
+									dir="ltr"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+									aria-label="عرض معاينة مشروع SVF Polymers (يفتح في علامة تبويب جديدة)"
+								>
+									عرض معاينة المشروع <span aria-hidden="true">↗</span>
+								</a>
+								<button
+									type="button"
+									class="inline-flex min-h-10 items-center gap-2 border-b border-gold text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+									data-target="drawer-svf-polymers"
+									aria-haspopup="dialog"
+									aria-controls="drawer-svf-polymers"
+									aria-label="عرض دراسة حالة SVF Polymers"
+								>
+									عرض قصة المشروع <span aria-hidden="true">←</span>
+								</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="overflow-hidden border border-[#1D4ED8]/35 bg-[#080F20] text-white lg:col-span-12">
+						<div class="grid md:grid-cols-12">
+							<div class="flex flex-col justify-between gap-10 p-6 sm:p-8 md:col-span-5 lg:p-10">
 								<div>
-									<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">التحدي</dt>
-									<dd class="mt-2 leading-7 text-text">{story.challenge}</dd>
+									<p class="text-xs font-semibold text-[#22D3EE]">
+										مشروع عميل · الشعار والموقع الإلكتروني
+									</p>
+									<img
+										src="/images/datatechpoint/datapoint-logo-dark.svg"
+										alt="شعار DataPoint Tech"
+										width="1196"
+										height="214"
+										loading="lazy"
+										decoding="async"
+										class="mt-7 h-auto w-full max-w-72"
+									/>
+									<h3 class="mt-8 text-2xl font-semibold tracking-tight text-white sm:text-3xl" dir="ltr">
+										DataPoint Tech
+									</h3>
+									<p class="mt-3 text-xl font-medium leading-snug text-white sm:text-2xl">
+										تصميم الشعار وموقع إلكتروني متكامل.
+									</p>
+									<p class="mt-5 leading-7 text-white/75">
+										صممت واليا شعار DataPoint Tech، وصممت الموقع الإلكتروني كاملاً وطوّرته.
+									</p>
 								</div>
 								<div>
-									<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">ما فعلناه</dt>
-									<dd class="mt-2 leading-7 text-text">{story.action}</dd>
+									<p class="text-xs font-semibold text-[#22D3EE]">نطاق العمل المؤكد</p>
+									<ul class="mt-4 grid gap-3 text-sm text-white/90 sm:grid-cols-2">
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>تصميم الشعار</li>
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>تصميم الموقع الإلكتروني</li>
+										<li class="flex items-start gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-[#1D4ED8]" aria-hidden="true"></span>تطوير الموقع الإلكتروني</li>
+									</ul>
+									<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+										<a
+											href="https://www.datapointtech.com/"
+											target="_blank"
+											rel="noopener noreferrer"
+											dir="rtl"
+											class="inline-flex min-h-10 items-center gap-2 border-b border-[#22D3EE] pb-1 text-sm font-semibold text-white transition-colors hover:text-[#22D3EE]"
+											aria-label="زيارة موقع DataPoint Tech (يفتح في علامة تبويب جديدة)"
+										>
+											زيارة الموقع <span aria-hidden="true">↗</span>
+										</a>
+										<button
+											type="button"
+											class="inline-flex min-h-10 items-center gap-2 border-b border-white/40 pb-1 text-sm font-semibold text-white transition-colors hover:border-[#22D3EE] hover:text-[#22D3EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22D3EE]"
+											data-target="drawer-datapoint-tech"
+											aria-haspopup="dialog"
+											aria-controls="drawer-datapoint-tech"
+											aria-label="عرض دراسة حالة DataPoint Tech"
+										>
+											عرض قصة المشروع <span aria-hidden="true">←</span>
+										</button>
+									</div>
 								</div>
-								<div>
-									<dt class="text-sm font-semibold text-primary-green dark:text-dark-green">النتيجة</dt>
-									<dd class="mt-2 leading-7 text-text">{story.result}</dd>
-								</div>
-							</dl>
+							</div>
+							<figure class="min-w-0 bg-[#080F20] p-3 sm:p-5 md:col-span-7">
+								<figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium text-white/70">
+									<span>الصفحة الرئيسية</span>
+									<span class="text-[#22D3EE]">عرض متجاوب</span>
+								</figcaption>
+								<picture>
+									<source
+										media="(max-width: 767px)"
+										srcset="/images/datatechpoint/datapointtech-home-mobile-card.webp"
+									/>
+									<img
+										src="/images/datatechpoint/datapointtech-home-card.webp"
+										alt="لقطة لتصميم الصفحة الرئيسية لموقع DataPoint Tech"
+										width="1400"
+										height="875"
+										loading="lazy"
+										decoding="async"
+										class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+									/>
+								</picture>
+							</figure>
+						</div>
+
+						<div class="border-t border-white/10 bg-[#080F20] px-6 py-7 sm:px-8 sm:py-9 lg:px-10">
+							<p class="text-xs font-semibold text-[#22D3EE]">نماذج من صفحات الموقع</p>
+							<div class="mt-5 grid gap-5 md:grid-cols-2">
+								<figure class="min-w-0">
+									<picture class="block overflow-hidden border border-white/10 bg-[#080F20]">
+										<source
+											media="(max-width: 767px)"
+											srcset="/images/datatechpoint/datapointtech-about-mobile-card.webp"
+										/>
+										<img
+											src="/images/datatechpoint/datapointtech-about-card.webp"
+											alt="لقطة لتصميم صفحة نبذة عن الشركة في موقع DataPoint Tech"
+											width="1400"
+											height="875"
+											loading="lazy"
+											decoding="async"
+											class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+										/>
+									</picture>
+									<figcaption class="mt-3 text-sm font-medium text-white/80">نبذة عن الشركة</figcaption>
+								</figure>
+								<figure class="min-w-0">
+									<picture class="block overflow-hidden border border-white/10 bg-[#080F20]">
+										<source
+											media="(max-width: 767px)"
+											srcset="/images/datatechpoint/datapointtech-services-mobile-card.webp"
+										/>
+										<img
+											src="/images/datatechpoint/datapointtech-services-card.webp"
+											alt="لقطة لتصميم صفحة الخدمات في موقع DataPoint Tech"
+											width="1400"
+											height="875"
+											loading="lazy"
+											decoding="async"
+											class="aspect-[9/16] w-full object-cover object-top md:aspect-[16/10]"
+										/>
+									</picture>
+									<figcaption class="mt-3 text-sm font-medium text-white/80">الخدمات</figcaption>
+								</figure>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="border-t border-soft-grey bg-ivory py-16 dark:border-white/10 dark:bg-navy md:py-20" aria-labelledby="owned-ventures-heading">
+			<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+				<div class="lg:col-span-4">
+					<p class="waliya-eyebrow">مشاريع مملوكة</p>
+					<h2 id="owned-ventures-heading" class="mt-4 text-3xl font-semibold leading-[1.4] tracking-tight text-navy dark:text-dark-text">
+						مشاريع تنطلق من داخل واليا.
+					</h2>
+				</div>
+				<article class="border-t border-gold pt-5 lg:col-span-7 lg:col-start-6">
+					<figure class="mb-6 overflow-hidden border border-soft-grey bg-white dark:border-white/10 dark:bg-navy">
+						<img
+							src="/images/catering-waliya-preview.webp"
+							alt="لقطة من الصفحة الرئيسية لموقع Waliya Catering"
+							width="1400"
+							height="788"
+							loading="lazy"
+							decoding="async"
+							class="aspect-[16/9] w-full object-cover object-top"
+						/>
+					</figure>
+					<p class="text-sm font-semibold text-gold-hover dark:text-gold">مشروع مملوك لواليا</p>
+					<div class="mt-3 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+						<div>
+							<h3 class="text-2xl font-semibold tracking-tight text-navy dark:text-dark-text" dir="ltr">Waliya Catering</h3>
+							<p class="mt-3 max-w-2xl leading-7 text-graphite dark:text-dark-text/80">
+								مشروع مملوك لواليا وطُوّر ضمن مشاريعها الداخلية، ويُعرض هنا منفصلاً عن مشاريع العملاء الخارجيين.
+							</p>
+						</div>
+						<div class="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
 							<a
-								href={story.url}
+								href="https://catering.waliya.in/"
 								target="_blank"
 								rel="noopener noreferrer"
 								dir="ltr"
-								class="mt-8 inline-flex w-fit items-center gap-2 border-b border-primary-green pb-1 text-sm font-semibold text-primary-green transition-colors hover:text-primary-dark dark:border-dark-green dark:text-dark-green dark:hover:text-dark-text"
+								class="inline-flex min-h-10 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+								aria-label="زيارة موقع Waliya Catering (يفتح في علامة تبويب جديدة)"
 							>
-								Visit Website
-								<span aria-hidden="true">↗</span>
+								استكشف المشروع <span aria-hidden="true">↗</span>
 							</a>
+							<button
+								type="button"
+								class="inline-flex min-h-10 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+								data-target="drawer-waliya-catering"
+								aria-haspopup="dialog"
+								aria-controls="drawer-waliya-catering"
+								aria-label="عرض قصة مشروع Waliya Catering"
+							>
+								عرض قصة المشروع <span aria-hidden="true">←</span>
+							</button>
 						</div>
-					</article>
-				))
-			}
-		</div>
-	</section>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		{clients.map((client) => <ClientDrawer client={client} locale="ar" />)}
+		<DataPointDrawer locale="ar" />
+		<SVFPolymersDrawer locale="ar" />
+		<WaliyaCateringDrawer locale="ar" />
+	</div>
 </BaseLayoutRTL>
+
+<script>
+	const setupClientDrawers = () => {
+		const page = document.querySelector<HTMLElement>("[data-client-stories]");
+		if (!page || page.dataset.drawersBound === "true") return;
+		page.dataset.drawersBound = "true";
+
+		let activeDrawer: HTMLElement | null = null;
+		let returnFocus: HTMLElement | null = null;
+		let previousBodyOverflow = "";
+		let closeTimer: number | undefined;
+
+		page.querySelectorAll<HTMLAnchorElement>("[data-visit-website]").forEach((link) => {
+			link.addEventListener("click", (event) => event.stopPropagation());
+		});
+
+		const closeDrawer = (drawer: HTMLElement) => {
+			drawer.classList.remove("open");
+			window.clearTimeout(closeTimer);
+			closeTimer = window.setTimeout(() => {
+				drawer.hidden = true;
+				if (activeDrawer !== drawer) return;
+				activeDrawer = null;
+				document.body.style.overflow = previousBodyOverflow;
+				returnFocus?.focus();
+				returnFocus = null;
+			}, 300);
+		};
+
+		page.querySelectorAll<HTMLButtonElement>("[data-target]").forEach((button) => {
+			button.addEventListener("click", () => {
+				const targetId = button.dataset.target;
+				const drawer = targetId ? document.getElementById(targetId) : null;
+				if (!(drawer instanceof HTMLElement) || !page.contains(drawer)) {
+					console.error("تعذر العثور على نافذة قصة العميل المطلوبة.", targetId);
+					return;
+				}
+
+				if (activeDrawer && activeDrawer !== drawer) {
+					activeDrawer.hidden = true;
+					activeDrawer.classList.remove("open");
+				} else if (!activeDrawer) {
+					previousBodyOverflow = document.body.style.overflow;
+				}
+
+				window.clearTimeout(closeTimer);
+				activeDrawer = drawer;
+				returnFocus = button;
+				document.body.style.overflow = "hidden";
+				drawer.hidden = false;
+				requestAnimationFrame(() => {
+					drawer.classList.add("open");
+					drawer.querySelector<HTMLButtonElement>("[data-drawer-close]:not([tabindex='-1'])")?.focus();
+				});
+			});
+		});
+
+		page.querySelectorAll<HTMLElement>("[data-client-drawer]").forEach((drawer) => {
+			drawer.addEventListener("click", (event) => {
+				if (event.target instanceof Element && event.target.closest("[data-drawer-close]")) {
+					closeDrawer(drawer);
+				}
+			});
+
+			drawer.addEventListener("keydown", (event) => {
+				if (event.key === "Escape") {
+					event.preventDefault();
+					closeDrawer(drawer);
+					return;
+				}
+				if (event.key !== "Tab") return;
+				const focusable = Array.from(
+					drawer.querySelectorAll<HTMLElement>(
+						'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
+					),
+				);
+				if (focusable.length === 0) {
+					event.preventDefault();
+					return;
+				}
+				const first = focusable[0];
+				const last = focusable[focusable.length - 1];
+				if (event.shiftKey && document.activeElement === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && document.activeElement === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			});
+		});
+
+		document.addEventListener(
+			"astro:before-swap",
+			() => {
+				window.clearTimeout(closeTimer);
+				if (activeDrawer) {
+					activeDrawer.classList.remove("open");
+					activeDrawer.hidden = true;
+					activeDrawer = null;
+				}
+				document.body.style.overflow = previousBodyOverflow;
+				returnFocus = null;
+			},
+			{ once: true },
+		);
+	};
+
+	document.addEventListener("astro:page-load", setupClientDrawers);
+	setupClientDrawers();
+</script>

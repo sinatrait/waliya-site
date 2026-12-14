@@ -1,4 +1,9 @@
 ---
+import { withTrailingSlash } from "../utils/url";
+
+const isArabic = Astro.url.pathname.startsWith("/ar");
+const localizedHref = (href: string) =>
+	withTrailingSlash(isArabic ? `/ar${href}` : href);
 const slides = [
 	{
 		id: "digital-solutions",
@@ -6,6 +11,9 @@ const slides = [
 		headline: "Digital Solutions & Business Services That Move You Forward",
 		subheadline:
 			"We help startups and businesses globally establish their digital presence from our base in Hyderabad.",
+		headlineAr: "حلول رقمية وخدمات أعمال تدفعك إلى الأمام",
+		subheadlineAr:
+			"نساعد الشركات الناشئة والشركات حول العالم على بناء حضورها الرقمي انطلاقاً من مقرنا في حيدر آباد.",
 	},
 	{
 		id: "websites-that-drive-growth",
@@ -13,6 +21,9 @@ const slides = [
 		headline: "Websites That Drive Growth.",
 		subheadline:
 			"We design high-performance digital storefronts for clients across the US, UK, and Australia.",
+		headlineAr: "مواقع إلكترونية تدعم النمو.",
+		subheadlineAr:
+			"نصمم واجهات رقمية عالية الأداء لعملائنا في الولايات المتحدة والمملكة المتحدة وأستراليا.",
 	},
 	{
 		id: "brands-that-stand-out",
@@ -20,6 +31,9 @@ const slides = [
 		headline: "Brands That Stand Out.",
 		subheadline:
 			"We craft memorable designs that make your business recognizable to a global audience.",
+		headlineAr: "علامات تجارية تترك أثراً.",
+		subheadlineAr:
+			"نصمم هويات مميزة تساعد على تعريف جمهور عالمي بأعمالك.",
 	},
 	{
 		id: "strategies-that-deliver",
@@ -27,19 +41,22 @@ const slides = [
 		headline: "Strategies That Deliver.",
 		subheadline:
 			"Data-driven marketing campaigns that bring in qualified international leads.",
+		headlineAr: "استراتيجيات تحقق أهدافها.",
+		subheadlineAr:
+			"حملات تسويق تستند إلى البيانات لجذب فرص تواصل دولية مؤهلة.",
 	},
 ];
 ---
 
 <section
 	id="hero-carousel"
-	class="hero-grid relative isolate min-h-[100svh] bg-[#F7F6F2] dark:bg-dark-page md:min-h-0"
+	class="hero-grid relative isolate min-h-[100svh] bg-ivory dark:bg-dark-navy md:min-h-0"
 	role="region"
 	aria-roledescription="carousel"
-	aria-label="Featured services"
+	aria-label={isArabic ? "الخدمات المميزة" : "Featured services"}
 >
 	<div class="relative mx-auto grid min-h-[100svh] w-full max-w-7xl grid-cols-1 items-center md:min-h-[80vh] md:grid-cols-2 md:gap-16 md:px-6 md:py-24">
-		<div class="fade-up relative z-10 flex min-h-[100svh] flex-col justify-center px-6 py-20 md:ml-4 md:min-h-[520px] md:px-0 md:py-0" style="animation-delay: 100ms">
+		<div class:list={["fade-up relative z-10 flex min-h-[100svh] flex-col justify-center px-6 py-20 md:me-4 md:min-h-[520px] md:px-0 md:py-0", isArabic && "text-right"]} style="animation-delay: 100ms">
 			{slides.map((slide, index) => (
 				<div
 					id={`hero-copy-${slide.id}`}
@@ -52,26 +69,26 @@ const slides = [
 					inert={index !== 0}
 				>
 					<p class="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-white/85 md:text-primary-green dark:md:text-dark-green">
-						Waliya
+						WALIYA
 					</p>
 					<h1 class="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl md:text-primary-dark dark:md:text-dark-text">
-						{slide.headline}
+						{isArabic ? slide.headlineAr : slide.headline}
 					</h1>
 					<p class="mt-6 max-w-xl text-base leading-7 text-white/90 md:mt-7 md:text-lg md:leading-8 md:text-text">
-						{slide.subheadline}
+						{isArabic ? slide.subheadlineAr : slide.subheadline}
 					</p>
 					<div class="mt-9 grid w-full grid-cols-2 gap-3 md:flex md:flex-row md:w-auto md:gap-4">
 						<a
-							href="/contact"
-							class="inline-flex w-full items-center justify-center bg-[#3A6931] px-2 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark md:w-auto md:px-6 md:py-3.5"
+							href={localizedHref("/contact")}
+							class="inline-flex w-full items-center justify-center bg-navy px-2 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-hover md:w-auto md:px-6 md:py-3.5"
 						>
-							Start a Conversation
+							{isArabic ? "ابدأ محادثة" : "Start a Conversation"}
 						</a>
 						<a
-							href="/services"
+							href={localizedHref("/services")}
 							class="inline-flex w-full items-center justify-center border border-white px-2 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-primary-dark md:w-auto md:px-6 md:py-3.5 md:border-primary-green md:text-primary-green md:hover:bg-primary-green md:hover:text-white dark:md:border-dark-green dark:md:text-dark-green dark:md:hover:bg-dark-green dark:md:hover:text-dark-page"
 						>
-							Explore Services
+							{isArabic ? "استكشف الخدمات" : "Explore Services"}
 						</a>
 					</div>
 					<div class="mt-5 inline-flex w-fit items-center gap-2 border border-white/30 bg-black/25 px-3 py-2 text-xs font-medium text-white/90 backdrop-blur-sm md:border-border md:bg-surface md:text-primary-dark dark:md:border-dark-border dark:md:bg-dark-surface dark:md:text-dark-text">
@@ -88,14 +105,14 @@ const slides = [
 							<circle cx="12" cy="12" r="9"></circle>
 							<path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
 						</svg>
-						<span>Serving clients globally from Hyderabad, India</span>
+						<span>{isArabic ? "نخدم عملاء حول العالم من حيدر آباد، الهند" : "Serving clients globally from Hyderabad, India"}</span>
 					</div>
 				</div>
 			))}
 		</div>
 
 		<div class="hero-image-background fade-up absolute inset-0 z-0 h-full w-full md:relative md:inset-auto md:z-auto md:ml-4 md:h-auto md:w-auto" style="animation-delay: 500ms">
-			<div class="hero-image-frame relative h-full w-full overflow-hidden bg-[#E5E3DC] dark:bg-dark-border md:aspect-[5/6] md:h-auto md:w-auto">
+			<div class="hero-image-frame relative h-full w-full overflow-hidden bg-soft-grey dark:bg-dark-border md:aspect-[5/6] md:h-auto md:w-auto">
 				{slides.map((slide, index) => (
 					<div
 						class:list={[
@@ -123,7 +140,7 @@ const slides = [
 					class="hero-rotation-toggle absolute bottom-6 right-6 z-10 flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 					aria-controls="hero-carousel"
 					aria-pressed="false"
-					aria-label="Pause slideshow"
+					aria-label={isArabic ? "إيقاف عرض الشرائح مؤقتاً" : "Pause slideshow"}
 				>
 					<svg
 						id="pause-icon"
@@ -145,8 +162,8 @@ const slides = [
 						<path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.2-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"></path>
 					</svg>
 				</button>
-				<div class="absolute bottom-8 left-6 z-20 flex max-w-[calc(100%-3rem)] items-center gap-2 border border-[#E5E3DC] bg-white/95 px-3 py-3 shadow-lg backdrop-blur-sm dark:border-dark-border dark:bg-dark-surface/95 md:bottom-6 md:left-6 sm:gap-3 sm:px-5">
-					<span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F7F6F2] text-primary-green dark:bg-dark-page dark:text-dark-green sm:size-9">
+				<div class="absolute bottom-8 [inset-inline-start:1.5rem] z-20 flex max-w-[calc(100%-3rem)] items-center gap-2 border border-soft-grey bg-white/95 px-3 py-3 shadow-lg backdrop-blur-sm dark:border-dark-border dark:bg-dark-surface/95 md:bottom-6 sm:gap-3 sm:px-5">
+					<span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ivory text-navy dark:bg-dark-navy dark:text-gold sm:size-9">
 						<svg
 							class="size-5"
 							viewBox="0 0 24 24"
@@ -161,7 +178,7 @@ const slides = [
 						</svg>
 					</span>
 					<span class="text-xs font-semibold text-primary-dark dark:text-dark-text sm:text-sm">
-						Trusted by 20+ businesses
+						{isArabic ? "تحظى WALIYA بثقة أكثر من 20 شركة" : "Trusted by 20+ businesses"}
 					</span>
 				</div>
 			</div>
@@ -234,7 +251,17 @@ const slides = [
 			pauseIcon.classList.toggle("hidden", manuallyPaused);
 			playIcon.classList.toggle("hidden", !manuallyPaused);
 			toggle.setAttribute("aria-pressed", String(manuallyPaused));
-			toggle.setAttribute("aria-label", manuallyPaused ? "Play slideshow" : "Pause slideshow");
+			const isArabic = document.documentElement.lang === "ar";
+			toggle.setAttribute(
+				"aria-label",
+				isArabic
+					? manuallyPaused
+						? "تشغيل عرض الشرائح"
+						: "إيقاف عرض الشرائح مؤقتاً"
+					: manuallyPaused
+						? "Play slideshow"
+						: "Pause slideshow",
+			);
 		};
 
 		const onToggle = () => {

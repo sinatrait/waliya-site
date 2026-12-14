@@ -1,54 +1,72 @@
 ---
+import { withTrailingSlash } from "../utils/url";
+
 const year = new Date().getFullYear();
 const isArabic = Astro.url.pathname.startsWith("/ar");
-const localizedHref = (href: string) =>
-	isArabic && ["/", "/services", "/about", "/contact", "/client-stories"].includes(href)
+const localizedHref = (href: string) => withTrailingSlash(
+	isArabic && [
+		"/",
+		"/services",
+		"/about",
+		"/contact",
+		"/client-stories",
+		"/middle-east",
+		"/privacy-policy",
+		"/terms-conditions",
+	].includes(href)
 		? href === "/"
 			? "/ar/"
 			: `/ar${href}`
-		: href;
+		: href
+);
 ---
 
-<footer class="border-t border-border bg-surface">
-	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
+<footer class="border-t border-soft-grey bg-warm-ivory dark:border-white/10 dark:bg-dark-navy">
+	<div class="waliya-container flex flex-col gap-12 py-12 md:flex-row md:items-start md:justify-between md:py-16">
 		<div class="space-y-2">
 			<a href={isArabic ? "/ar/" : "/"} class="inline-flex items-center" aria-label={isArabic ? "الصفحة الرئيسية لواليا" : "Waliya home"}>
-				<img src="/waliya-logo.svg" alt={isArabic ? "شعار واليا" : "Waliya Logo"} class="h-6 w-auto md:h-7 dark:brightness-0 dark:invert" />
+				<img src="/waliya-logo-refined-light.svg" alt={isArabic ? "شعار واليا" : "WALIYA"} width="104" height="24" class="h-7 w-auto md:h-8 dark:hidden" />
+				<img src="/waliya-logo-refined-dark.svg" alt={isArabic ? "شعار واليا" : "WALIYA"} width="104" height="24" class="hidden h-7 w-auto md:h-8 dark:block" />
 			</a>
-			<p class="text-sm text-text">
+			<p class="max-w-sm text-sm leading-6 text-graphite dark:text-dark-text">
+				{isArabic
+					? "بناء الشركات وتمكين الإمكانات."
+					: "Building Businesses. Enabling Possibilities."}
+			</p>
+			<p class="text-sm text-mid-grey dark:text-dark-text/70">
 				{isArabic
 					? `© ${year} واليا. جميع الحقوق محفوظة. بإدارة واليا إنتربرايزز.`
 					: `© ${year} Waliya. All rights reserved. Operated by Waliya Enterprizes.`}
 			</p>
-			<p class="text-sm text-text">
-				{isArabic ? "حيدر آباد، الهند (نخدم عملاء حول العالم)" : "Hyderabad, India (Serving Globally)"}
+			<p class="text-sm text-mid-grey dark:text-dark-text/70">
+				{isArabic ? "نرحّب بالاستفسارات الدولية" : "Welcoming international enquiries"}
 			</p>
 		</div>
 
-		<nav aria-label={isArabic ? "روابط التذييل" : "Footer navigation"} class="flex flex-wrap gap-x-6 gap-y-3">
-			<a href={isArabic ? "/ar/" : "/"} class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green">{isArabic ? "الرئيسية" : "Home"}</a>
-			<a href={localizedHref("/services")} class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green">
+		<nav aria-label={isArabic ? "روابط التذييل" : "Footer navigation"} class="grid grid-cols-2 gap-x-8 gap-y-3 md:flex md:flex-wrap">
+			<a href={isArabic ? "/ar/" : "/"} class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold">{isArabic ? "الرئيسية" : "Home"}</a>
+			<a href={localizedHref("/services")} class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold">
 				{isArabic ? "خدماتنا" : "Services"}
 			</a>
-			<a href={localizedHref("/about")} class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green">{isArabic ? "من نحن" : "About"}</a>
+			<a href={localizedHref("/about")} class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold">{isArabic ? "من نحن" : "About"}</a>
 			<a
 				href={localizedHref("/client-stories")}
-				class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green"
+				class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold"
 			>
 				{isArabic ? "قصص النجاح" : "Client Stories"}
 			</a>
-			<a href={localizedHref("/contact")} class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green">
+			<a href={localizedHref("/contact")} class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold">
 				{isArabic ? "اتصل بنا" : "Contact"}
 			</a>
 			<a
-				href="/privacy-policy"
-				class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green"
+				href={localizedHref("/privacy-policy")}
+				class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold"
 			>
 				{isArabic ? "سياسة الخصوصية" : "Privacy Policy"}
 			</a>
 			<a
-				href="/terms-conditions"
-				class="text-sm text-text transition-colors hover:text-primary-green dark:hover:text-dark-green"
+				href={localizedHref("/terms-conditions")}
+				class="text-sm text-graphite transition-colors hover:text-navy dark:text-dark-text dark:hover:text-gold"
 			>
 				{isArabic ? "الشروط والأحكام" : "Terms & Conditions"}
 			</a>

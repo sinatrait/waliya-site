@@ -4,69 +4,97 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
 	title="Privacy Policy"
-	description="How Waliya, operated by Waliya Enterprizes, collects and uses your data."
+	description="Privacy information about WALIYA's contact form, browser storage, and external services."
 >
 	<div class="mx-auto max-w-4xl px-6 py-24">
 		<h1 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			Privacy Policy for Waliya
+			Privacy Policy
 		</h1>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">Last updated: December 14, 2026</p>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			Last updated: November 20, 2026
-		</p>
-		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			This website is operated by Waliya Enterprizes under the public brand Waliya.
+			This website is operated by Waliya Enterprizes under the public brand WALIYA.
 		</p>
 
 		<h2 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			1. Information We Collect
+			1. Information You Submit
 		</h2>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			We collect the information you provide via our contact form (Name, Email, Business Name,
-			Message). Additionally, our website automatically detects your <strong>Country (via IP address)</strong>
-			{" "}and <strong>Time Zone (via browser settings)</strong> when you visit the contact page to streamline
-			your enquiry process.
+			The contact form asks for your name, email address, country, and message. Business name and
+			time zone are optional. The country field is required and may be prefilled using the country
+			lookup described below; the time-zone field may be prefilled from your browser settings. You
+			can edit either field before submitting. The form is provided for project enquiries.
 		</p>
 
 		<h2 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			2. How We Use Your Information
+			2. Form Processing
 		</h2>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			The information you provide is used solely to respond to your inquiries and discuss potential
-			business services. We use Web3Forms to process form submissions, which means your data is
-			transmitted to our email inbox. Cloudflare may process your IP address to determine your
-			country, and Vercel may collect standard server logs for security and performance monitoring.
-			We do not sell your personal information.
+			When you submit the form, the values in its fields are sent to the Web3Forms submission
+			service so that WALIYA can receive and respond to project enquiries. The website code does
+			not establish the current Web3Forms account routing, how long submissions are retained, or
+			how they are handled after delivery. Those details should be confirmed against the service
+			account and its current privacy information.
 		</p>
 
 		<h2 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			3. Hosting and Data Security
+			3. Country Lookup, Hosting, and Browser Storage
 		</h2>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			Our website is hosted by Vercel. Vercel may collect standard server logs (like IP addresses)
-			for security and performance monitoring. We take reasonable measures to protect your personal
-			information. We do not use tracking cookies for advertising purposes.
+			On the contact page, your browser requests a response from Cloudflare's trace service to
+			prefill the country field. The request necessarily includes connection information such as
+			your IP address. The website uses the returned country code to suggest a country; you can
+			change the field. The website code does not establish Cloudflare's retention or other
+			processing of that request.
+		</p>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">
+			The time-zone suggestion is read locally from your browser's time-zone settings and placed
+			in the optional form field. It is sent to Web3Forms only if you submit the form with that
+			value present.
+		</p>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">
+			The website is configured for Vercel hosting. Vercel may process technical request
+			information to deliver and protect the site; the website code does not establish the exact
+			log data, retention period, or processing locations.
+		</p>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">
+			The site stores your display-theme preference in browser local storage. It also temporarily
+			uses session storage to remember the internal page you came from when you follow a contact
+			link; that value is read and removed on the contact page. The site's own scripts do not
+			explicitly read or write browser cookies. External tags may do so, as described below.
 		</p>
 
 		<h2 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			4. International Data Transfers &amp; Your Rights
+			4. Analytics, Fonts, and External Services
 		</h2>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			Waliya operates from India. By using our website, you acknowledge that your data may be
-			transferred to and processed in India. If you are located in the European Economic Area (EEA),
-			UK, or California, you have specific rights under GDPR or CCPA, including the right to access,
-			correct, or request the deletion of your personal data. To exercise these rights, please
-			contact us at{" "}
-			<a
-				class="text-primary-green underline hover:text-primary-dark dark:text-dark-green dark:hover:text-dark-text"
-				href="mailto:waliya.info@gmail.com"
-			>waliya.info@gmail.com</a>.
+			Google Tag Manager is loaded on the website. The tags and settings in its container are
+			managed separately from this codebase. Depending on that configuration, Google or other
+			providers may receive usage or technical information and may use cookies or browser
+			storage. Local browser testing observed Google Analytics collection requests and
+			Analytics cookies. The full tag configuration and production behavior still need
+			confirmation in the tag-manager account. We did not find an on-site analytics consent
+			prompt or opt-out control in the reviewed implementation.
+		</p>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">
+			The site requests font files from Google Fonts. It also links to external websites and
+			services, including WhatsApp and project websites. When you follow an external link, that
+			provider's own privacy information and practices apply.
 		</p>
 
 		<h2 class="mt-8 mb-4 text-2xl font-bold text-primary-dark dark:text-dark-text">
-			5. Contact Us
+			5. International Processing and Contact
 		</h2>
 		<p class="mb-4 text-gray-700 dark:text-gray-300">
-			If you have questions about this policy, please contact us at{" "}
+			WALIYA welcomes enquiries from different countries. Because the site uses external
+			providers, information may be processed outside your country. The exact processing
+			locations, provider retention periods, and applicable transfer arrangements have not been
+			established by the website code. An international enquiry does not indicate that WALIYA
+			has an office, legal entity, or established operation in the sender's country.
+		</p>
+		<p class="mb-4 text-gray-700 dark:text-gray-300">
+			Privacy rights and requirements depend on the laws that apply to a particular situation.
+			This notice does not determine which jurisdiction-specific rights apply. For privacy
+			questions or requests, contact{" "}
 			<a
 				class="text-primary-green underline hover:text-primary-dark dark:text-dark-green dark:hover:text-dark-text"
 				href="mailto:waliya.info@gmail.com"

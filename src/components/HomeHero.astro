@@ -1,0 +1,87 @@
+---
+import PrimaryButton from "./PrimaryButton.astro";
+import SecondaryButton from "./SecondaryButton.astro";
+
+const isArabic = Astro.url.pathname.startsWith("/ar");
+---
+
+<section class="overflow-hidden border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy">
+	<div class="waliya-container grid items-center gap-12 py-14 sm:py-18 lg:grid-cols-2 lg:gap-14 lg:py-24">
+		<div class="max-w-2xl">
+			<p class="waliya-eyebrow">
+				{isArabic ? "واليا · حلول رقمية" : "WALIYA · DIGITAL SOLUTIONS"}
+			</p>
+			<h1
+				class:list={[
+					"mt-6 font-semibold tracking-tight text-navy dark:text-dark-text",
+					isArabic
+						? "text-3xl leading-[1.45] sm:text-4xl md:text-5xl"
+						: "text-4xl leading-[1.08] sm:text-5xl xl:text-6xl",
+				]}
+			>
+				<span class="block">{isArabic ? "نبني الأعمال." : "Building Businesses."}</span>
+				<span class="mt-2 block text-gold-hover dark:text-gold">
+					{isArabic ? "ونمكّن الإمكانات." : "Enabling Possibilities."}
+				</span>
+			</h1>
+			<p class="mt-6 max-w-xl text-base leading-7 text-graphite dark:text-dark-text/80 sm:text-lg sm:leading-8">
+				{
+					isArabic
+						? "تساعد واليا الشركات على بناء حضور رقمي واضح وفعّال، بدءاً بتصميم المواقع الإلكترونية وتطويرها بما يراعي أهداف الأعمال واحتياجات المستخدمين."
+						: "Waliya helps businesses build a clear, useful digital presence, starting with web design and development shaped around business goals and user needs."
+				}
+			</p>
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+				<PrimaryButton
+					href={isArabic ? "/ar/contact" : "/contact"}
+					locale={isArabic ? "ar" : "en"}
+					class="w-full sm:w-auto"
+				>
+					{isArabic ? "ناقش متطلبات مشروعك" : "Discuss your project"}
+					<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+				</PrimaryButton>
+				<SecondaryButton
+					href={isArabic ? "/ar/client-stories" : "/client-stories"}
+					class="w-full sm:w-auto"
+				>
+					{isArabic ? "استكشف أعمالنا المختارة" : "Explore selected work"}
+				</SecondaryButton>
+			</div>
+		</div>
+
+		<div class="mx-auto w-full max-w-xl" dir="ltr">
+			<div class="grid grid-cols-12 items-start">
+				<figure class="col-span-10 col-start-3 row-start-1 border border-soft-grey bg-white p-2 dark:border-white/10 dark:bg-navy">
+					<img
+						src="/images/united-trust.webp"
+						alt={isArabic ? "معاينة الصفحة الرئيسية لموقع The United Trust" : "The United Trust homepage preview"}
+						width="1280"
+						height="800"
+						fetchpriority="high"
+						loading="eager"
+						decoding="async"
+						class="aspect-[4/3] w-full object-cover object-top"
+					/>
+					<figcaption class="flex items-center justify-between gap-3 px-2 py-3 text-xs text-mid-grey sm:text-sm">
+						<span>{isArabic ? "مشروع عميل" : "Client project"}</span>
+						<span class="font-semibold text-navy dark:text-dark-text" dir="ltr">The United Trust</span>
+					</figcaption>
+				</figure>
+				<figure class="relative z-10 col-span-7 col-start-1 row-start-2 -mt-10 border border-soft-grey bg-warm-ivory p-2 dark:border-white/10 dark:bg-dark-navy sm:-mt-14">
+					<img
+						src="/images/soulax.webp"
+						alt={isArabic ? "معاينة الصفحة الرئيسية لموقع Soulax" : "Soulax homepage preview"}
+						width="1280"
+						height="880"
+						loading="lazy"
+						decoding="async"
+						class="aspect-[16/10] w-full object-cover object-top"
+					/>
+					<figcaption class="px-2 py-3 text-xs font-semibold text-navy dark:text-dark-text sm:text-sm" dir="ltr">
+						Soulax
+					</figcaption>
+				</figure>
+			</div>
+		</div>
+	</div>
+</section>

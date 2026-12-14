@@ -1,0 +1,178 @@
+---
+interface Props {
+	locale?: "en" | "ar";
+}
+
+const { locale = "en" } = Astro.props;
+const isArabic = locale === "ar";
+
+const copy = isArabic
+	? {
+			story: "مشروع عميل",
+			close: "إغلاق مشروع SVF Polymers",
+			imageAlt: "لقطة من موقع SVF Polymers",
+			profile: "نبذة عن المشروع",
+			profileText:
+				"مشروع موقع إلكتروني يعرض نشاطاً بوصفه مُصنّعاً لمكونات PTFE.",
+			challenge: "التحدي",
+			challengeText:
+				"تركز قصة المشروع على طريقة عرض النشاط وتركيزه التصنيعي المعلن عبر الموقع الإلكتروني.",
+			action: "ما قدمته واليا",
+			actionItems: ["تولّى فريق واليا أعمال تصميم الموقع أو تطويره ضمن نطاق المشروع."],
+			result: "النتيجة",
+			resultText:
+				"يعرض الموقع النشاط بوصفه مُصنّعاً لمكونات PTFE.",
+			visit: "عرض معاينة المشروع",
+		}
+	: {
+			story: "Client project",
+			close: "Close SVF Polymers project",
+			imageAlt: "SVF Polymers website screenshot",
+			profile: "Project overview",
+			profileText:
+				"A website project presenting a business as a PTFE manufacturer.",
+			challenge: "The Challenge",
+			challengeText:
+				"The case study focuses on how the website presents the business’s stated manufacturing focus.",
+			action: "What Waliya Did",
+			actionItems: ["Waliya designed and/or developed the website."],
+			result: "The Result",
+			resultText:
+				"The website presents the business as a PTFE manufacturer.",
+			visit: "View project preview",
+		};
+---
+
+<div
+	id="drawer-svf-polymers"
+	class="svf-drawer fixed inset-0 z-[100]"
+	data-client-drawer
+	hidden
+>
+	<button
+		type="button"
+		class="svf-drawer__backdrop absolute inset-0 h-full w-full border-0 bg-black/80 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+		data-drawer-close
+		tabindex="-1"
+		aria-label={copy.close}
+	></button>
+	<section
+		class="svf-drawer__panel absolute inset-y-0 right-0 flex h-full max-h-dvh w-full max-w-2xl flex-col overflow-hidden bg-surface text-text shadow-2xl transition-transform duration-300 dark:bg-dark-page dark:text-dark-text"
+		dir={isArabic ? "rtl" : "ltr"}
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="drawer-title-svf-polymers"
+		tabindex="-1"
+	>
+		<header class="flex shrink-0 items-center justify-between border-b border-border px-6 py-4 dark:border-dark-border md:px-8">
+			<p class="text-xs font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
+				{copy.story}
+			</p>
+			<button
+				type="button"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-2xl leading-none transition-colors hover:bg-white dark:border-dark-border dark:hover:bg-dark-surface"
+				data-drawer-close
+				aria-label={copy.close}
+			>
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</header>
+
+		<div class="min-h-0 flex-1 overflow-y-auto">
+			<figure class="overflow-hidden border-b border-border bg-white dark:border-dark-border dark:bg-dark-surface">
+				<img
+					src="/images/svf-polymers-drawer.webp"
+					alt={copy.imageAlt}
+					width="1400"
+					height="788"
+					loading="lazy"
+					decoding="async"
+					class="aspect-video w-full object-cover object-top"
+				/>
+			</figure>
+			<div class="px-6 py-7 sm:px-8 sm:py-9">
+				<h2
+					id="drawer-title-svf-polymers"
+					class="text-2xl font-semibold tracking-tight text-primary-dark dark:text-dark-text sm:text-3xl"
+					dir="ltr"
+				>
+					SVF Polymers
+				</h2>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.profile}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.profileText}</p>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.challenge}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.challengeText}</p>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.action}
+					</h3>
+					<ul class="space-y-3 leading-7 text-text dark:text-dark-text/80">
+						{copy.actionItems.map((item) => (
+							<li class="flex items-start gap-3">
+								<span class="mt-3 size-1.5 shrink-0 rounded-full bg-primary-green dark:bg-dark-green" aria-hidden="true"></span>
+								{item}
+							</li>
+						))}
+					</ul>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.result}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.resultText}</p>
+				</section>
+			</div>
+		</div>
+
+		<footer class="shrink-0 border-t border-border bg-surface p-6 dark:border-dark-border dark:bg-dark-page md:px-8">
+			<a
+				href="https://svf-polymers-v1.vercel.app/"
+				target="_blank"
+				rel="noopener noreferrer"
+				dir={isArabic ? "rtl" : "ltr"}
+				class="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-green"
+			>
+				{copy.visit}
+				<span aria-hidden="true">↗</span>
+			</a>
+		</footer>
+	</section>
+</div>
+
+<style>
+	.svf-drawer[hidden] {
+		display: none;
+	}
+
+	.svf-drawer__backdrop {
+		background: rgb(0 0 0 / 80%);
+		backdrop-filter: blur(4px);
+	}
+
+	.svf-drawer.open .svf-drawer__backdrop {
+		opacity: 1;
+	}
+
+	.svf-drawer__panel {
+		transform: translateX(100%);
+	}
+
+	.svf-drawer.open .svf-drawer__panel {
+		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.svf-drawer__backdrop,
+		.svf-drawer__panel {
+			transition-duration: 0.01ms;
+		}
+	}
+</style>

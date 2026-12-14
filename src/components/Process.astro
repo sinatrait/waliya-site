@@ -1,31 +1,44 @@
 ---
+const isArabic = Astro.url.pathname.startsWith("/ar");
 const steps = [
 	{
 		number: "01",
 		title: "Discover",
+		titleAr: "الاكتشاف",
 		description:
 			"We dive deep into your business model, target audience, and goals to establish a solid strategic foundation.",
+		descriptionAr:
+			"نتعمق في نموذج أعمالك وجمهورك المستهدف وأهدافك لوضع أساس استراتيجي متين.",
 		icon: "discover",
 	},
 	{
 		number: "02",
 		title: "Design",
+		titleAr: "التصميم",
 		description:
 			"Our team crafts intuitive, visually striking interfaces that align perfectly with your brand identity.",
+		descriptionAr:
+			"يصمم فريقنا واجهات بديهية وجذابة بصرياً تنسجم تماماً مع هوية علامتك التجارية.",
 		icon: "design",
 	},
 	{
 		number: "03",
 		title: "Develop",
+		titleAr: "التطوير",
 		description:
 			"We bring designs to life with clean, efficient code, ensuring fast performance and flawless mobile responsiveness.",
+		descriptionAr:
+			"نحوّل التصاميم إلى واقع باستخدام شيفرة واضحة وفعالة، مع ضمان أداء سريع واستجابة سلسة للأجهزة المحمولة.",
 		icon: "develop",
 	},
 	{
 		number: "04",
 		title: "Deliver",
+		titleAr: "التسليم",
 		description:
 			"We launch your project, conduct rigorous testing, and provide ongoing support to ensure continued success.",
+		descriptionAr:
+			"نطلق مشروعك ونجري اختبارات دقيقة ونقدم دعماً مستمراً للمساعدة على ضمان نجاحه.",
 		icon: "deliver",
 	},
 ];
@@ -35,14 +48,15 @@ const steps = [
 	<div class="mx-auto max-w-7xl px-6">
 		<div class="max-w-2xl">
 			<p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
-				How we work
+				{isArabic ? "آلية عملنا" : "How we work"}
 			</p>
 			<h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary-dark dark:text-dark-text md:text-4xl">
-				Our Approach
+				{isArabic ? "نهجنا" : "Our Approach"}
 			</h2>
 			<p class="mt-4 text-lg leading-8 text-text">
-				We take ideas from concept to launch through a clear, collaborative process designed to
-				move your business forward.
+				{isArabic
+					? "ننقل الأفكار من مرحلة التصور إلى الإطلاق عبر عملية واضحة وتعاونية تهدف إلى دفع أعمالك إلى الأمام."
+					: "We take ideas from concept to launch through a clear, collaborative process designed to move your business forward."}
 			</p>
 		</div>
 
@@ -50,9 +64,9 @@ const steps = [
 			{
 				steps.map((step, index) => (
 					<li class="process-step" style={`transition-delay: ${index * 120}ms`}>
-						<div class="process-card border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#3A6931] dark:bg-dark-surface dark:hover:border-dark-green md:p-7">
+						<div class="process-card border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold dark:bg-dark-surface dark:hover:border-gold md:p-7">
 							<svg
-								class="mb-5 size-6 text-[#3A6931] dark:text-dark-green"
+								class="mb-5 size-6 text-navy dark:text-gold"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -87,9 +101,9 @@ const steps = [
 								{step.number}
 							</p>
 							<h3 class="mt-2 text-xl font-semibold tracking-tight text-primary-dark dark:text-dark-text">
-								{step.title}
+								{isArabic ? step.titleAr : step.title}
 							</h3>
-							<p class="mt-3 leading-7 text-text">{step.description}</p>
+							<p class="mt-3 leading-7 text-text">{isArabic ? step.descriptionAr : step.description}</p>
 						</div>
 						{index < steps.length - 1 && (
 							<span class="process-arrow dark:text-dark-green" aria-hidden="true">
@@ -152,6 +166,10 @@ const steps = [
 			inset: 2.625rem 12.5% auto;
 			width: auto;
 			height: 1px;
+		}
+
+		:global([dir="rtl"]) .process-arrow svg {
+			transform: scaleX(-1);
 		}
 
 		.process-arrow {

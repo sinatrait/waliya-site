@@ -1,17 +1,18 @@
-<section class="relative isolate overflow-hidden bg-primary-dark dark:bg-dark-page">
-	<div
-		class="pointer-events-none absolute -right-20 -top-24 size-96 rounded-full bg-[#3A6931] opacity-20 blur-3xl"
-		aria-hidden="true"
-	></div>
-	<div class="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+---
+import { withTrailingSlash } from "../utils/url";
+
+const isArabic = Astro.url.pathname.startsWith("/ar");
+---
+<section class="border-y border-white/10 bg-navy dark:bg-dark-navy">
+	<div class="waliya-container flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
 		<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-			Ready to grow your business?
+			{isArabic ? "هل أنت مستعد لتنمية أعمالك؟" : "Ready to grow your business?"}
 		</h2>
 		<a
-			href="/contact"
-			class="inline-flex items-center justify-center bg-white px-6 py-3.5 text-sm font-semibold text-primary-dark transition-all duration-300 hover:scale-105 hover:bg-surface dark:bg-dark-surface dark:text-dark-text dark:hover:bg-dark-border"
+			href={withTrailingSlash(isArabic ? "/ar/contact" : "/contact")}
+			class="inline-flex min-h-12 items-center justify-center bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-ivory"
 		>
-			Contact Us
+			{isArabic ? "تواصل معنا" : "Contact Us"}
 		</a>
 	</div>
 </section>

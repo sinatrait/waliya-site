@@ -1,0 +1,196 @@
+---
+interface Props {
+	locale?: "en" | "ar";
+}
+
+const { locale = "en" } = Astro.props;
+const isArabic = locale === "ar";
+
+const copy = isArabic
+	? {
+			story: "مشروع مملوك لواليا",
+			close: "إغلاق قصة مشروع Waliya Catering",
+			imageAlt: "لقطة من الصفحة الرئيسية لموقع Waliya Catering",
+			tagsLabel: "مجالات المشروع",
+			tags: [
+				"تصميم تجربة المستخدم وواجهة المستخدم",
+				"تصميم وتطوير المواقع الإلكترونية",
+				"هندسة قواعد البيانات",
+				"إدارة الاستفسارات",
+			],
+			profile: "نبذة عن المشروع",
+			profileText:
+				"خدمة ضيافة راقية مقرها حيدر آباد، متخصصة في المأكولات الحيدرآبادية والمغولية والهندية-الصينية الأصيلة لحفلات الزفاف والفعاليات المؤسسية والمناسبات الخاصة. وهي علامة فرعية تابعة لـ Waliya Enterprizes.",
+			challenge: "التحدي",
+			challengeText:
+				"احتاج مشروع Waliya Catering إلى الانتقال من المكالمات الهاتفية المتكررة والمتبادلة إلى تجربة رقمية أكثر سلاسة. واحتاج الزبائن إلى استكشاف قائمة تضم أكثر من 100 صنف بسهولة، ومعرفة الحد الأدنى البالغ 100 ضيف، وإنشاء قوائم مخصصة دون الشعور بالتعقيد. كما تطلب الحل واجهة خلفية تتيح للمسؤول إدارة القوائم ومتابعة الاستفسارات.",
+			action: "ما قدمته واليا",
+			actionText:
+				"صممنا وطوّرنا تطبيق ويب متكاملاً مخصصاً باستخدام Next.js وSupabase. يتضمن مخططاً تدريجياً للفعاليات يجمع عدد الضيوف والتواريخ والمواقع، ودرجاً جانبياً تفاعلياً لبناء القائمة يتيح اختيار الباقات أو تخصيص القوائم لحظياً. ويحسب النظام الاختيارات تلقائياً، ويحفظ بيانات الاستفسارات في قاعدة بيانات Supabase، ويرسل تفاصيلها المنسقة مباشرة إلى WhatsApp الخاص بمالك النشاط لمتابعتها.",
+			result: "النتيجة",
+			resultText:
+				"تجمع المنصة المصممة للهواتف مسار تخطيط الفعالية وبناء القائمة في تجربة واحدة. كما توجّه استفسارات الفعاليات المنظمة، بما فيها الخيارات الغذائية والأطباق المحددة، إلى هاتف مالك النشاط لمتابعتها.",
+			visit: "زيارة موقع Waliya Catering",
+		}
+	: {
+			story: "Waliya-owned venture",
+			close: "Close Waliya Catering venture story",
+			imageAlt: "Waliya Catering website homepage",
+			tagsLabel: "Project capabilities",
+			tags: [
+				"UI/UX Design",
+				"Website Design & Development",
+				"Database Architecture",
+				"Enquiry Management",
+			],
+			profile: "Venture Profile",
+			profileText:
+				"A premium catering service based in Hyderabad, specializing in authentic Hyderabadi, Mughlai, and Indo-Chinese cuisines for weddings, corporate events, and private parties. A sub-brand of Waliya Enterprizes.",
+			challenge: "The Challenge",
+			challengeText:
+				"Waliya Catering needed to move from manual, back-and-forth phone calls to a more streamlined digital experience. Customers needed to explore a menu of over 100 items, understand the minimum requirement of 100 guests, and build custom menus without feeling overwhelmed. The solution also required a backend for the administrator to manage menus and track enquiries.",
+			action: "What Waliya Did",
+			actionText:
+				"We designed and developed a custom, full-stack web application using Next.js and Supabase. The app features a progressive event planner that captures guest counts, dates, and locations, plus an interactive Menu Builder drawer for selecting packages or customizing menus in real time. The platform calculates selections, records enquiries in the Supabase database, and routes the formatted enquiry to the business owner's WhatsApp for follow-up.",
+			result: "The Result",
+			resultText:
+				"The mobile-first platform brings event planning and menu building into one experience. It routes structured event enquiries—including dietary splits and selected dishes—to the business owner's phone for follow-up.",
+			visit: "Visit Waliya Catering",
+		};
+---
+
+<div
+	id="drawer-waliya-catering"
+	class="catering-drawer fixed inset-0 z-[100]"
+	data-client-drawer
+	hidden
+>
+	<button
+		type="button"
+		class="catering-drawer__backdrop absolute inset-0 h-full w-full border-0 bg-black/80 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+		data-drawer-close
+		tabindex="-1"
+		aria-label={copy.close}
+	></button>
+	<section
+		class="catering-drawer__panel absolute inset-y-0 right-0 flex h-full max-h-dvh w-full max-w-2xl flex-col overflow-hidden bg-surface text-text shadow-2xl transition-transform duration-300 dark:bg-dark-page dark:text-dark-text"
+		dir={isArabic ? "rtl" : "ltr"}
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="drawer-title-waliya-catering"
+		tabindex="-1"
+	>
+		<header class="flex shrink-0 items-center justify-between border-b border-border px-6 py-4 dark:border-dark-border md:px-8">
+			<p class="text-xs font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
+				{copy.story}
+			</p>
+			<button
+				type="button"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-2xl leading-none transition-colors hover:bg-white dark:border-dark-border dark:hover:bg-dark-surface"
+				data-drawer-close
+				aria-label={copy.close}
+			>
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</header>
+
+		<div class="min-h-0 flex-1 overflow-y-auto">
+			<figure class="overflow-hidden border-b border-border bg-white dark:border-dark-border dark:bg-dark-surface">
+				<img
+					src="/images/catering-waliya-preview.webp"
+					alt={copy.imageAlt}
+					width="1400"
+					height="788"
+					loading="lazy"
+					decoding="async"
+					class="aspect-video w-full object-cover object-top"
+				/>
+			</figure>
+
+			<div class="px-6 py-7 sm:px-8 sm:py-9">
+				<h2
+					id="drawer-title-waliya-catering"
+					class="text-2xl font-semibold tracking-tight text-primary-dark dark:text-dark-text sm:text-3xl"
+					dir="ltr"
+				>
+					Waliya Catering
+				</h2>
+				<ul class="mt-4 flex flex-wrap gap-2" aria-label={copy.tagsLabel}>
+					{copy.tags.map((tag) => (
+						<li class="rounded-full border border-border bg-white px-3 py-1 text-xs leading-5 text-text dark:border-dark-border dark:bg-dark-surface dark:text-dark-text">
+							{tag}
+						</li>
+					))}
+				</ul>
+
+				<section class="mt-7">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.profile}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.profileText}</p>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.challenge}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.challengeText}</p>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.action}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.actionText}</p>
+				</section>
+				<section class="mt-6">
+					<h3 class="mb-2 text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+						{copy.result}
+					</h3>
+					<p class="leading-7 text-text dark:text-dark-text/80">{copy.resultText}</p>
+				</section>
+			</div>
+		</div>
+
+		<footer class="shrink-0 border-t border-border bg-surface p-6 dark:border-dark-border dark:bg-dark-page md:px-8">
+			<a
+				href="https://catering.waliya.in/"
+				target="_blank"
+				rel="noopener noreferrer"
+				dir={isArabic ? "rtl" : "ltr"}
+				class="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-green"
+			>
+				{copy.visit}
+				<span aria-hidden="true">↗</span>
+			</a>
+		</footer>
+	</section>
+</div>
+
+<style>
+	.catering-drawer[hidden] {
+		display: none;
+	}
+
+	.catering-drawer__backdrop {
+		background: rgb(0 0 0 / 80%);
+		backdrop-filter: blur(4px);
+	}
+
+	.catering-drawer.open .catering-drawer__backdrop {
+		opacity: 1;
+	}
+
+	.catering-drawer__panel {
+		transform: translateX(100%);
+	}
+
+	.catering-drawer.open .catering-drawer__panel {
+		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.catering-drawer__backdrop,
+		.catering-drawer__panel {
+			transition-duration: 0.01ms;
+		}
+	}
+</style>

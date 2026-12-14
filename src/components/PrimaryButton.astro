@@ -1,0 +1,23 @@
+---
+import { withTrailingSlash } from "../utils/url";
+
+interface Props {
+	href: string;
+	locale?: "en" | "ar";
+	class?: string;
+}
+
+const { href, locale = "en", class: className = "" } = Astro.props;
+---
+
+<a
+	href={withTrailingSlash(href)}
+	lang={locale}
+	class:list={[
+		"inline-flex min-h-12 items-center justify-center gap-2 border border-navy bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-navy-hover hover:bg-navy-hover focus-visible:outline-gold",
+		"dark:border-white dark:bg-white dark:text-navy dark:hover:border-ivory dark:hover:bg-ivory",
+		className,
+	]}
+>
+	<slot />
+</a>

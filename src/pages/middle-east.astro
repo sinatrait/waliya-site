@@ -1,122 +1,154 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const valueProps = [
-	{
-		title: "Timezone Advantage",
-		description:
-			"We operate with a 1.5-hour overlap with UAE (GST), ensuring real-time communication.",
-	},
-	{
-		title: "Global Standards",
-		description:
-			"We build to international standards, focusing on high-end UX/UI and performance.",
-	},
-	{
-		title: "Cost Efficiency",
-		description:
-			"Get premium agency quality without the overhead of local Middle Eastern agency rates.",
-	},
-];
-
-const services = [
-	{
-		title: "Website Design",
-		description: "High-performing websites built to present your business with clarity and confidence.",
-	},
-	{
-		title: "UI/UX",
-		description: "Thoughtful digital journeys and polished interfaces designed around your customers.",
-	},
-	{
-		title: "Branding",
-		description: "Distinctive visual identities that help your business stand out in competitive markets.",
-	},
-	{
-		title: "Digital Marketing",
-		description: "Strategic campaigns that strengthen visibility and attract qualified audiences.",
-	},
-];
 ---
 
 <BaseLayout
-	title="Digital Solutions for the Middle East"
-	description="Premium websites, brands, and digital experiences for ambitious businesses in the UAE, Saudi Arabia, and across the Middle East."
+	title="Website Design & Development for Middle East Businesses"
+	description="Waliya welcomes enquiries from Middle Eastern businesses seeking professional website design and development."
 >
-	<section class="bg-surface dark:bg-dark-page">
-		<div class="mx-auto max-w-7xl px-6 py-24 md:py-32">
+	<section
+		class="border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy"
+		aria-labelledby="middle-east-heading"
+	>
+		<div class="waliya-container py-12 sm:py-16 md:py-24">
 			<div class="max-w-4xl">
-				<p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
-					For ambitious businesses across the Gulf
+				<p class="border-s-2 border-gold ps-3 text-sm font-semibold uppercase tracking-[0.16em] text-navy dark:text-gold">
+					For businesses across the Middle East
 				</p>
-				<h1 class="mt-5 text-4xl font-semibold leading-tight tracking-tight text-primary-dark dark:text-dark-text md:text-6xl">
-					Premium Digital Solutions for Businesses in the Middle East.
-				</h1>
-				<p class="mt-6 max-w-3xl text-lg leading-8 text-text md:text-xl">
-					Waliya partners with ambitious companies in the UAE, Saudi Arabia, and beyond to build
-					world-class websites, brands, and digital experiences. We offer premium quality with a
-					seamless timezone overlap.
-				</p>
-				<a
-					href="/contact"
-					class="mt-9 inline-flex items-center justify-center bg-primary-green px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-green"
+				<h1
+					id="middle-east-heading"
+					class="mt-4 text-4xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text sm:text-5xl md:text-6xl"
 				>
-					Start a Conversation
-				</a>
+					Thoughtful website design and development for your business.
+				</h1>
+				<p class="mt-5 max-w-3xl text-lg leading-8 text-graphite dark:text-dark-text/80 md:mt-6 md:text-xl">
+					Waliya welcomes project enquiries from businesses across the Middle East. Our current
+					focus is professional website design and development, shaped around your objectives and
+					audience.
+				</p>
+				<div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+					<a
+						href="/contact/"
+						class="inline-flex min-h-12 items-center justify-center bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+					>
+						Discuss your project
+					</a>
+					<a
+						href="/services/"
+						class="inline-flex min-h-12 items-center text-sm font-semibold text-navy underline decoration-soft-grey underline-offset-4 transition-colors hover:text-gold-hover dark:text-dark-text dark:decoration-white/30 dark:hover:text-gold"
+					>
+						Explore website services
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="mx-auto max-w-7xl px-6 py-20 md:py-24">
-		<div class="grid gap-5 md:grid-cols-3">
-			{
-				valueProps.map((value) => (
-					<article class="border border-border bg-white p-7 dark:bg-dark-surface md:p-8">
-						<h2 class="text-xl font-semibold tracking-tight text-primary-dark dark:text-dark-text">
-							{value.title}
-						</h2>
-						<p class="mt-3 leading-7 text-text">{value.description}</p>
-					</article>
-				))
-			}
-		</div>
-	</section>
-
-	<section class="bg-surface py-20 dark:bg-dark-surface md:py-24">
-		<div class="mx-auto max-w-7xl px-6">
-			<div class="max-w-2xl">
-				<p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-green dark:text-dark-green">
-					How we can help
+	<section
+		class="bg-warm-ivory dark:bg-dark-page"
+		aria-labelledby="middle-east-approach-heading"
+	>
+		<div class="waliya-container grid gap-6 py-14 md:grid-cols-12 md:gap-12 md:py-20">
+			<div class="md:col-span-5">
+				<p class="border-s-2 border-gold ps-3 text-sm font-semibold uppercase tracking-[0.16em] text-navy dark:text-gold">
+					Building Businesses. Enabling Possibilities.
 				</p>
-				<h2 class="mt-4 text-3xl font-semibold tracking-tight text-primary-dark dark:text-dark-text md:text-4xl">
-					Digital services built around your next stage of growth.
+				<h2
+					id="middle-east-approach-heading"
+					class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text md:text-4xl"
+				>
+					A website should support the business behind it.
 				</h2>
 			</div>
-			<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-				{
-					services.map((service) => (
-						<article class="border border-border border-l-4 border-l-primary-green bg-white p-7 dark:bg-dark-page">
-							<h3 class="text-lg font-semibold text-primary-dark dark:text-dark-text">
-								{service.title}
-							</h3>
-							<p class="mt-3 text-sm leading-7 text-text">{service.description}</p>
-						</article>
-					))
-				}
+			<div class="max-w-2xl text-lg leading-8 text-graphite dark:text-dark-text/80 md:col-span-7 md:pt-1">
+				<p>
+					As Waliya builds a global digital solutions brand, we welcome international collaboration.
+					We begin by understanding what your business needs its website to do, then carry those
+					priorities through planning, design and development.
+				</p>
 			</div>
 		</div>
 	</section>
 
-	<section class="bg-primary-dark dark:bg-dark-page">
-		<div class="mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
-			<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-				Ready to elevate your digital presence in the Gulf?
-			</h2>
-			<a
-				href="/contact"
-				class="inline-flex items-center justify-center bg-white px-6 py-3.5 text-sm font-semibold text-primary-dark transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+	<section
+		class="border-y border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy"
+		aria-labelledby="website-process-heading"
+	>
+		<div class="waliya-container grid gap-8 py-14 md:grid-cols-12 md:gap-12 md:py-20">
+			<div class="md:col-span-4">
+				<p class="border-s-2 border-gold ps-3 text-sm font-semibold uppercase tracking-[0.16em] text-navy dark:text-gold">
+					Website design &amp; development
+				</p>
+				<h2
+					id="website-process-heading"
+					class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text md:text-4xl"
+				>
+					One connected process, shaped around your needs.
+				</h2>
+				<p class="mt-4 leading-7 text-graphite dark:text-dark-text/80">
+					The scope is agreed for each project and can include:
+				</p>
+			</div>
+			<ul
+				class="md:col-span-8 md:pt-1"
+				aria-label="Website project scope"
 			>
-				Contact Us
+				<li class="grid gap-2 border-t border-soft-grey py-4 dark:border-white/10 sm:grid-cols-[minmax(12rem,0.8fr)_1fr] sm:gap-8">
+					<h3 class="font-semibold text-navy dark:text-dark-text">Website strategy and planning</h3>
+					<p class="leading-7 text-graphite dark:text-dark-text/80">
+						Clarify the site's purpose, priorities and structure.
+					</p>
+				</li>
+				<li class="grid gap-2 border-t border-soft-grey py-4 dark:border-white/10 sm:grid-cols-[minmax(12rem,0.8fr)_1fr] sm:gap-8">
+					<h3 class="font-semibold text-navy dark:text-dark-text">Website design and UI/UX</h3>
+					<p class="leading-7 text-graphite dark:text-dark-text/80">
+						Shape page layouts and user journeys around the intended audience.
+					</p>
+				</li>
+				<li class="grid gap-2 border-t border-soft-grey py-4 dark:border-white/10 sm:grid-cols-[minmax(12rem,0.8fr)_1fr] sm:gap-8">
+					<h3 class="font-semibold text-navy dark:text-dark-text">Website development</h3>
+					<p class="leading-7 text-graphite dark:text-dark-text/80">
+						Turn the approved design into a working website.
+					</p>
+				</li>
+				<li class="grid gap-2 border-t border-soft-grey py-4 dark:border-white/10 sm:grid-cols-[minmax(12rem,0.8fr)_1fr] sm:gap-8">
+					<h3 class="font-semibold text-navy dark:text-dark-text">Responsive experiences</h3>
+					<p class="leading-7 text-graphite dark:text-dark-text/80">
+						Design layouts to adapt across screen sizes.
+					</p>
+				</li>
+				<li class="grid gap-2 border-y border-soft-grey py-4 dark:border-white/10 sm:grid-cols-[minmax(12rem,0.8fr)_1fr] sm:gap-8">
+					<h3 class="font-semibold text-navy dark:text-dark-text">Maintenance and support</h3>
+					<p class="leading-7 text-graphite dark:text-dark-text/80">
+						Available when included in the agreed project scope.
+					</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section
+		class="bg-navy text-white dark:bg-dark-page"
+		aria-labelledby="middle-east-contact-heading"
+	>
+		<div class="waliya-container flex flex-col items-start gap-5 py-14 md:flex-row md:items-center md:justify-between md:gap-10 md:py-16">
+			<div class="max-w-2xl">
+				<p class="text-sm font-semibold text-gold">A first conversation</p>
+				<h2
+					id="middle-east-contact-heading"
+					class="mt-3 text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl"
+				>
+					Let’s talk about the website your business needs.
+				</h2>
+				<p class="mt-3 leading-7 text-white/80">
+					Tell us what you need your website to do, and we can discuss a suitable project scope.
+				</p>
+			</div>
+			<a
+				href="/contact/"
+				class="inline-flex min-h-12 shrink-0 items-center justify-center bg-ivory px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+			>
+				Contact Waliya
 			</a>
 		</div>
 	</section>

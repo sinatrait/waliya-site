@@ -1,0 +1,55 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	image: string;
+	imageAlt: string;
+	href: string;
+	category: "Client Project" | "Owned Venture";
+	categoryAr: "مشروع عميل" | "مشروع مملوك";
+	locale?: "en" | "ar";
+}
+
+const {
+	title,
+	description,
+	image,
+	imageAlt,
+	href,
+	category,
+	categoryAr,
+	locale = "en",
+} = Astro.props;
+
+const isArabic = locale === "ar";
+---
+
+<article class="group border border-soft-grey bg-white dark:border-white/10 dark:bg-dark-navy">
+	<div class="relative aspect-[16/10] overflow-hidden border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-navy">
+		<img
+			src={image}
+			alt={imageAlt}
+			loading="lazy"
+			class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+		/>
+	</div>
+	<div class="p-6 md:p-8">
+		<p class="waliya-eyebrow">{isArabic ? categoryAr : category}</p>
+		<h3 class="mt-3 text-2xl font-semibold tracking-tight text-navy dark:text-dark-text">
+			{title}
+		</h3>
+		<p class="mt-3 leading-7 text-graphite dark:text-dark-text/80">
+			{description}
+		</p>
+		<a
+			href={href}
+			target="_blank"
+			rel="noopener noreferrer"
+			dir="ltr"
+			class="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition-colors hover:text-gold-hover dark:text-dark-text dark:hover:text-gold"
+		>
+			{isArabic ? "زيارة الموقع" : "Visit Website"}
+			<span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</article>

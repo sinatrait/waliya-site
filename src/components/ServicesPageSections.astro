@@ -1,0 +1,330 @@
+---
+import SecondaryButton from "./SecondaryButton.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+	locale: "en" | "ar";
+}
+
+const { locale } = Astro.props;
+const isArabic = locale === "ar";
+const contactHref = isArabic ? "/ar/contact/" : "/contact/";
+const aboutHref = isArabic ? "/ar/about/" : "/about/";
+const serviceUrl = new URL(isArabic ? "/ar/services/" : "/services/", Astro.site).href;
+const serviceStructuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"@id": `${serviceUrl}#website-design-and-development`,
+	name: isArabic ? "تصميم وتطوير المواقع الإلكترونية" : "Website design and development",
+	serviceType: isArabic ? "تصميم وتطوير المواقع الإلكترونية" : "Website design and development",
+	description: isArabic
+		? "تخطيط وتصميم وتطوير مواقع إلكترونية متجاوبة، مع صيانة ودعم عند الاتفاق عليهما ضمن نطاق المشروع."
+		: "Website planning, design, and development for responsive experiences, with maintenance and support when included in the agreed scope.",
+	url: serviceUrl,
+	provider: { "@id": `${new URL("/", Astro.site).href}#organization` },
+});
+
+const capabilities = [
+	{
+		number: "01",
+		title: isArabic ? "استراتيجية الموقع والتخطيط" : "Website Strategy & Planning",
+		description: isArabic
+			? "فهم أهداف العمل والجمهور والمحتوى قبل تحديد بنية الصفحات ونطاق المشروع."
+			: "Understanding business goals, audiences, and content before defining page structure and project scope.",
+	},
+	{
+		number: "02",
+		title: isArabic ? "تصميم واجهة المستخدم وتجربة الاستخدام" : "UI/UX Design",
+		description: isArabic
+			? "تنظيم المسارات والمعلومات لتقديم تجربة واضحة وسهلة الاستخدام عبر الأجهزة."
+			: "Structuring content and user journeys to create clear, usable experiences across devices.",
+	},
+	{
+		number: "03",
+		title: isArabic ? "تصميم المواقع" : "Website Design",
+		description: isArabic
+			? "تكوين بصري متناسق يعكس هوية العمل ويجعل المعلومات واضحة وسهلة المتابعة."
+			: "A coherent visual direction that reflects the business and makes information clear and easy to follow.",
+	},
+	{
+		number: "04",
+		title: isArabic ? "تطوير المواقع" : "Website Development",
+		description: isArabic
+			? "تحويل تصميم الموقع إلى صفحات عمل متجاوبة مبنية على أساس عملي ومفهوم."
+			: "Turning the approved design into responsive website pages built on a practical, maintainable foundation.",
+	},
+	{
+		number: "05",
+		title: isArabic ? "تجارب ويب متجاوبة" : "Responsive Web Experiences",
+		description: isArabic
+			? "مراعاة أحجام الشاشات المختلفة، مع تجربة متسقة على الهاتف والأجهزة اللوحية والحواسيب."
+			: "Considering different screen sizes and delivering a consistent experience on phones, tablets, and desktops.",
+	},
+	{
+		number: "06",
+		title: isArabic ? "صيانة ودعم الموقع" : "Website Maintenance & Support",
+		description: isArabic
+			? "عند الاتفاق عليه ضمن نطاق العمل، يمكن تغطية التحديثات والمحتوى وفحص المشكلات على الموقع."
+			: "When included in the agreed scope, this may cover updates, content changes, and website issue checks.",
+	},
+];
+
+const approach = [
+	{
+		number: "01",
+		title: isArabic ? "فهم المتطلبات" : "Understand requirements",
+		description: isArabic
+			? "نبدأ بهدف الموقع والجمهور والمحتوى والمهام التي ينبغي أن يدعمها."
+			: "We begin with the website goal, audience, content, and tasks it needs to support.",
+	},
+	{
+		number: "02",
+		title: isArabic ? "التخطيط والبنية" : "Plan and structure",
+		description: isArabic
+			? "نحدد الصفحات وتنظيم المعلومات ومسارات الزيارة قبل بدء التنفيذ."
+			: "We define the pages, information structure, and visitor journeys before implementation.",
+	},
+	{
+		number: "03",
+		title: isArabic ? "التصميم" : "Design",
+		description: isArabic
+			? "نحوّل النطاق المتفق عليه إلى واجهة بصرية وواضحة وقابلة للاستخدام."
+			: "We translate the agreed scope into a clear visual interface designed for practical use.",
+	},
+	{
+		number: "04",
+		title: isArabic ? "التطوير" : "Development",
+		description: isArabic
+			? "نبني الصفحات والتفاعلات ونطبق المتطلبات المتفق عليها عبر الأجهزة."
+			: "We build the pages and interactions and apply the agreed requirements across devices.",
+	},
+	{
+		number: "05",
+		title: isArabic ? "الفحص وتسليم المشروع" : "Test and deliver",
+		description: isArabic
+			? "نفحص العرض الأساسي وسلامة التصفح قبل تسليم الموقع ضمن نطاق المشروع."
+			: "We review core presentation and navigation before delivering the website within the project scope.",
+	},
+];
+
+const principles = [
+	{
+		title: isArabic ? "نبدأ بفهم العمل" : "Start with the business",
+		description: isArabic
+			? "نفهم السياق والجمهور والأولويات قبل اقتراح اتجاه للموقع."
+			: "We understand the context, audience, and priorities before proposing a website direction.",
+	},
+	{
+		title: isArabic ? "نبني بنية واضحة" : "Create clear structure",
+		description: isArabic
+			? "نرتب المحتوى والمسارات حتى يستطيع الزوار فهم العرض واتخاذ الخطوة التالية."
+			: "We arrange content and journeys so visitors can understand the offer and find a clear next step.",
+	},
+	{
+		title: isArabic ? "ننفذ بما يتفق عليه" : "Execute the agreed scope",
+		description: isArabic
+			? "يبقى نطاق المخرجات والتسليمات واضحاً من التخطيط إلى التسليم."
+			: "Project outputs and delivery expectations remain clear from planning through handover.",
+	},
+	{
+		title: isArabic ? "نتعامل مع الموقع كتجربة مستمرة" : "Think beyond the launch",
+		description: isArabic
+			? "نصمم أساساً عملياً يمكن تحسينه وتحديثه لاحقاً وفق احتياجات العمل."
+			: "We build a practical foundation that can be improved and updated as business needs evolve.",
+	},
+];
+---
+
+<section class="border-b border-soft-grey bg-navy text-white dark:border-white/10 dark:bg-dark-navy">
+	<div class="waliya-container grid min-h-[460px] items-center py-16 sm:py-20 md:min-h-[560px] md:py-28">
+		<div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
+			<div class="lg:col-span-8">
+				<p class="waliya-eyebrow text-gold">
+					{isArabic ? "خدماتنا" : "Our services"}
+				</p>
+				<h1 class:list={[
+					"mt-5 max-w-4xl font-semibold tracking-tight text-white",
+					isArabic ? "text-4xl leading-[1.35] sm:text-5xl md:text-6xl" : "text-4xl leading-[1.08] sm:text-5xl md:text-7xl",
+				]}>
+					{isArabic
+						? "مواقع مصممة للوضوح والعمل."
+						: "Websites designed for clarity and purpose."}
+				</h1>
+				<p class="mt-7 max-w-2xl text-lg leading-8 text-white/80 md:text-xl">
+					{isArabic
+						? "تركز واليا حالياً على تصميم وتطوير المواقع الإلكترونية التي تساعد الأعمال على عرض ما تقدمه بوضوح، وتمنح الزوار تجربة منظمة وسهلة الاستخدام."
+						: "Waliya’s current focus is web design and development: helping businesses present what they offer clearly and give visitors an organised, easy-to-use experience."}
+				</p>
+				<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+					<a
+						href={contactHref}
+						lang={locale}
+						class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-white bg-white px-6 py-3 text-sm font-semibold text-navy hover:border-ivory hover:bg-ivory sm:w-auto"
+					>
+						{isArabic ? "ناقش مشروع موقعك" : "Discuss your website project"}
+						<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+					</a>
+					<SecondaryButton href={aboutHref} class="w-full border-white/60 text-white hover:bg-white hover:text-navy dark:border-white/60 sm:w-auto">
+						{isArabic ? "تعرّف على واليا" : "About Waliya"}
+						<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+					</SecondaryButton>
+				</div>
+			</div>
+			<aside class="border-s-2 border-gold ps-5 lg:col-span-4 lg:ps-7">
+				<p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+					{isArabic ? "تركيزنا الحالي" : "Current focus"}
+				</p>
+				<p class="mt-4 text-xl font-semibold leading-8 text-white">
+					{isArabic
+						? "تصميم وتطوير المواقع الإلكترونية."
+						: "Web Design & Development."}
+				</p>
+			</aside>
+		</div>
+	</div>
+</section>
+
+<section class="bg-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-10 lg:grid-cols-12 lg:gap-14">
+		<div class="lg:col-span-5">
+			<SectionHeading
+				eyebrow={isArabic ? "عرضنا الأساسي" : "Our core offering"}
+				title={isArabic
+					? "موقع جيد يبدأ بقرار واضح."
+					: "A good website starts with clear decisions."}
+			/>
+		</div>
+		<div class="space-y-5 text-base leading-8 text-graphite dark:text-dark-text/80 lg:col-span-6 lg:col-start-7">
+			<p>
+				{isArabic
+					? "الموقع الفعّال لا يعتمد على المظهر وحده. فهو ينظم المعلومات، ويوضح ما تقدمه المؤسسة، ويساعد الزوار على فهم الخيارات المتاحة لهم واتخاذ الخطوة التالية."
+					: "A useful website is more than a polished appearance. It organises information, explains what the business offers, and helps visitors understand their options and find a clear next step."}
+			</p>
+			<p>
+				{isArabic
+					? "نربط تخطيط المشروع بتصميمه وتطويره، حتى تبقى الصفحات واضحة من حيث المحتوى والمسؤولية والتجربة على الشاشات المختلفة."
+					: "We bring planning, design, and development together so the result stays clear in content, structure, and experience across different screens."}
+			</p>
+		</div>
+	</div>
+</section>
+
+<section class="border-y border-soft-grey bg-warm-ivory py-16 dark:border-white/10 dark:bg-navy md:py-24">
+	<div class="waliya-container">
+		<SectionHeading
+			eyebrow={isArabic ? "إمكانات المشروع" : "Project capabilities"}
+			title={isArabic
+				? "ما يغطيه عملنا على المواقع."
+				: "What website work can cover."}
+			description={isArabic
+				? "يتم تحديد النطاق الفعلي لكل مشروع بحسب متطلباته، ولا نفترض وجود مكونات خارج اتفاق العمل."
+				: "The exact scope for each project is agreed around the requirements; no capabilities are assumed beyond that scope."}
+		/>
+
+		<ol class="mt-10 grid border-t border-soft-grey dark:border-white/15 md:grid-cols-2">
+			{capabilities.map((capability) => (
+				<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-soft-grey py-6 pe-0 md:px-6 dark:border-white/15">
+					<span class="pt-1 text-xs font-semibold tracking-[0.14em] text-gold-hover dark:text-gold">
+						{capability.number}
+					</span>
+					<div>
+						<h3 class="text-lg font-semibold text-navy dark:text-dark-text">
+							{capability.title}
+						</h3>
+						<p class="mt-2 text-sm leading-6 text-graphite dark:text-dark-text/75">
+							{capability.description}
+						</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<section class="bg-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-10 lg:grid-cols-12 lg:gap-14">
+		<div class="lg:col-span-4">
+			<SectionHeading
+				eyebrow={isArabic ? "منهجنا" : "Our approach"}
+				title={isArabic
+					? "مسار عملي للمشروع."
+					: "A practical project journey."}
+			/>
+		</div>
+		<ol class="lg:col-span-7 lg:col-start-6">
+			{approach.map((step) => (
+				<li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-soft-grey py-6 dark:border-white/15">
+					<span class="text-xs font-semibold tracking-[0.14em] text-gold-hover dark:text-gold">
+						{step.number}
+					</span>
+					<div>
+						<h3 class="text-xl font-semibold text-navy dark:text-dark-text">
+							{step.title}
+						</h3>
+						<p class="mt-2 leading-7 text-graphite dark:text-dark-text/75">
+							{step.description}
+						</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<section class="border-y border-soft-grey bg-warm-ivory py-16 dark:border-white/10 dark:bg-navy md:py-24">
+	<div class="waliya-container">
+		<SectionHeading
+			eyebrow={isArabic ? "لماذا واليا" : "Why work with Waliya"}
+			title={isArabic
+				? "وضوح في القرارات، وعناية في التنفيذ."
+				: "Clear decisions and careful execution."}
+		/>
+		<div class="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+			{principles.map((principle, index) => (
+				<article class="border-t border-soft-grey py-6 dark:border-white/15">
+					<p class="text-xs font-semibold tracking-[0.14em] text-gold-hover dark:text-gold">
+						{String(index + 1).padStart(2, "0")}
+					</p>
+					<h3 class="mt-4 text-lg font-semibold text-navy dark:text-dark-text">
+						{principle.title}
+					</h3>
+					<p class="mt-2 text-sm leading-6 text-graphite dark:text-dark-text/75">
+						{principle.description}
+					</p>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<section class="bg-navy py-16 text-white dark:bg-dark-navy md:py-20">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+		<div class="lg:col-span-8">
+			<p class="waliya-eyebrow text-gold">
+				{isArabic ? "لنناقش مشروعك" : "Discuss your project"}
+			</p>
+			<h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+				{isArabic
+					? "هل لديك موقع ترغب في بناءه أو تطويره؟"
+					: "Planning a website or looking to improve one?"}
+			</h2>
+			<p class="mt-4 max-w-2xl leading-7 text-white/80">
+				{isArabic
+					? "شاركنا هدف المشروع والنطاق الذي تفكر فيه لنبدأ بفهم ما يحتاجه عملك."
+					: "Tell us what you are planning and the scope you have in mind, and we can start with what your business needs."}
+			</p>
+		</div>
+		<div class="lg:col-span-4 lg:justify-self-end">
+			<a
+				href={contactHref}
+				lang={locale}
+				class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-white bg-white px-6 py-3 text-sm font-semibold text-navy hover:border-ivory hover:bg-ivory sm:w-auto"
+			>
+				{isArabic ? "تواصل مع واليا" : "Contact Waliya"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<script type="application/ld+json" set:html={serviceStructuredData}></script>

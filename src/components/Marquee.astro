@@ -5,7 +5,7 @@ const message = isArabic
 	: "WEBSITE DESIGN & DEVELOPMENT • UI/UX DESIGN • DIGITAL MARKETING • BRANDING & PACKAGING • SERVING CLIENTS GLOBALLY • ";
 ---
 
-<section class="overflow-hidden bg-[#3A6931] py-5 text-white" aria-label={isArabic ? "خدماتنا" : "Our services"}>
+<section class="overflow-hidden bg-navy py-5 text-white" aria-label={isArabic ? "خدماتنا" : "Our services"}>
 	<div class:list={["marquee-track flex w-max", isArabic && "marquee-track-rtl"]} aria-hidden="true">
 		<div class="marquee-group flex shrink-0 items-center">
 			<span class="whitespace-nowrap px-4 text-lg font-bold tracking-widest md:text-2xl">{message}</span>

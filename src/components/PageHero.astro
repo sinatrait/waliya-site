@@ -1,0 +1,66 @@
+---
+import { withTrailingSlash } from "../utils/url";
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	description?: string;
+	primaryHref?: string;
+	primaryLabel?: string;
+	secondaryHref?: string;
+	secondaryLabel?: string;
+	dark?: boolean;
+}
+
+const {
+	eyebrow,
+	title,
+	description,
+	primaryHref,
+	primaryLabel,
+	secondaryHref,
+	secondaryLabel,
+	dark = false,
+} = Astro.props;
+---
+
+<section class:list={["border-b border-soft-grey dark:border-white/10", dark ? "bg-navy text-white dark:bg-dark-navy" : "bg-ivory dark:bg-dark-navy"]}>
+	<div class="waliya-container grid min-h-[420px] items-center py-20 md:min-h-[520px] md:py-28">
+		<div class="max-w-4xl">
+			<p class:list={["waliya-eyebrow", dark && "text-gold"]}>{eyebrow}</p>
+			<h1 class:list={["mt-5 text-4xl font-semibold leading-[1.08] tracking-tight md:text-7xl", dark ? "text-white" : "text-navy dark:text-dark-text"]}>
+				{title}
+			</h1>
+			{description && (
+				<p class:list={["mt-7 max-w-2xl text-lg leading-8 md:text-xl", dark ? "text-white/80" : "text-graphite dark:text-dark-text/80"]}>
+					{description}
+				</p>
+			)}
+			{(primaryHref || secondaryHref) && (
+				<div class="mt-9 flex flex-wrap gap-3">
+					{primaryHref && primaryLabel && (
+						<a
+							href={withTrailingSlash(primaryHref)}
+							class="inline-flex min-h-12 items-center justify-center bg-navy px-6 py-3 text-sm font-semibold text-white hover:bg-navy-hover dark:bg-white dark:text-navy dark:hover:bg-ivory"
+						>
+							{primaryLabel}
+						</a>
+					)}
+					{secondaryHref && secondaryLabel && (
+						<a
+							href={withTrailingSlash(secondaryHref)}
+							class:list={[
+								"inline-flex min-h-12 items-center justify-center border px-6 py-3 text-sm font-semibold",
+								dark
+									? "border-white/60 text-white hover:bg-white hover:text-navy"
+									: "border-navy text-navy hover:bg-navy hover:text-white dark:border-gold dark:text-gold",
+							]}
+						>
+							{secondaryLabel}
+						</a>
+					)}
+				</div>
+			)}
+		</div>
+	</div>
+</section>

@@ -16,6 +16,7 @@ interface Props {
 		| "publication";
 	layout?: "wide" | "standard";
 	variant?: "featured" | "surface" | "standard";
+	locale?: "en" | "ar";
 }
 
 const {
@@ -27,18 +28,19 @@ const {
 	icon,
 	layout = "standard",
 	variant = "standard",
+	locale = "en",
 } = Astro.props;
 
 const cardStyles = {
 	featured: {
-		card: "border-[#2A4D24] bg-[#2A4D24]",
+		card: "border-navy bg-navy",
 		icon: "text-white/80",
 		title: "text-white",
 		description: "text-white/80",
 		bullets: "text-white",
 	},
 	surface: {
-		card: "border-border bg-[#F7F6F2] dark:bg-dark-surface",
+		card: "border-border bg-warm-ivory dark:bg-dark-surface",
 		icon: "text-primary-green dark:text-dark-green",
 		title: "text-primary-dark dark:text-dark-text",
 		description: "text-text",
@@ -126,7 +128,7 @@ const styles = cardStyles[variant];
 	<h3 class:list={["font-semibold tracking-tight", layout === "wide" && variant === "featured" ? "text-3xl md:text-4xl" : "text-xl", styles.title]}>{title}</h3>
 	<p class:list={["mt-3 leading-7", layout === "standard" ? "text-sm" : "text-base", styles.description]}>{description}</p>
 	{showBullets && bullets.length > 0 && (
-		<ul class:list={["mt-4 list-disc space-y-1 pl-5 text-sm opacity-80", styles.bullets]}>
+		<ul class:list={["mt-4 list-disc space-y-1 ps-5 text-sm opacity-80", styles.bullets]}>
 			{bullets.map((bullet) => <li>{bullet}</li>)}
 		</ul>
 	)}
@@ -138,7 +140,7 @@ const styles = cardStyles[variant];
 			aria-haspopup="dialog"
 			aria-controls="pricing-modal"
 		>
-			View Packages <span aria-hidden="true">→</span>
+			{locale === "ar" ? "عرض الباقات" : "View Packages"} <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
 		</a>
 	)}
 </article>

@@ -1,4 +1,6 @@
 ---
+import { withTrailingSlash } from "../utils/url";
+
 const isArabic = Astro.url.pathname.startsWith("/ar");
 
 const plans = [
@@ -114,7 +116,7 @@ const plans = [
 						]}
 					>
 						{plan.recommended && (
-							<span class="absolute -top-3 left-6 bg-[#B5653A] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+							<span class="absolute -top-3 left-6 bg-gold px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy">
 								{isArabic ? "موصى بها" : "Recommended"}
 							</span>
 						)}
@@ -159,7 +161,7 @@ const plans = [
 						</ul>
 
 						<a
-							href={`${isArabic ? "/ar" : ""}/contact?plan=${encodeURIComponent(plan.name)}`}
+							href={withTrailingSlash(`${isArabic ? "/ar" : ""}/contact?plan=${encodeURIComponent(plan.name)}`)}
 							class:list={[
 								"mt-6 inline-flex min-h-11 items-center justify-center px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
 								plan.recommended

@@ -1,0 +1,252 @@
+---
+import PrimaryButton from "./PrimaryButton.astro";
+import SecondaryButton from "./SecondaryButton.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+const isArabic = Astro.url.pathname.startsWith("/ar");
+const contactHref = isArabic ? "/ar/contact/" : "/contact/";
+const servicesHref = isArabic ? "/ar/services/" : "/services/";
+
+const principles = [
+	{
+		number: "01",
+		title: "Quality and care",
+		titleAr: "الجودة والعناية",
+		description:
+			"Give the details the attention they deserve, from the first conversation through delivery.",
+		descriptionAr:
+			"نولي التفاصيل ما تستحقه من اهتمام، من الحوار الأول وحتى إنجاز العمل.",
+	},
+	{
+		number: "02",
+		title: "Trust and transparency",
+		titleAr: "الثقة والوضوح",
+		description:
+			"Communicate openly, set clear expectations, and build working relationships on trust.",
+		descriptionAr:
+			"نتواصل بصراحة، ونوضح التوقعات، ونبني علاقات العمل على الثقة.",
+	},
+	{
+		number: "03",
+		title: "Thoughtful execution",
+		titleAr: "تنفيذ مدروس",
+		description:
+			"Choose a considered response to the need, then carry it through with purpose.",
+		descriptionAr:
+			"نختار استجابة مدروسة للاحتياج، ثم ننفذها بوضوح وهدف.",
+	},
+	{
+		number: "04",
+		title: "Long-term thinking",
+		titleAr: "تفكير للمستقبل",
+		description:
+			"Look beyond the immediate task and make decisions with what comes next in mind.",
+		descriptionAr:
+			"لا نقف عند متطلبات اليوم، بل نراعي ما قد يحتاجه العمل في خطواته القادمة.",
+	},
+];
+---
+
+<section class="border-b border-soft-grey bg-ivory dark:border-white/10 dark:bg-dark-navy">
+	<div class="waliya-container grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+		<div class="lg:col-span-7">
+			<p class="waliya-eyebrow">{isArabic ? "عن واليا" : "About Waliya"}</p>
+			<h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text sm:text-5xl lg:text-6xl">
+				{
+					isArabic
+						? "بناء الأعمال يبدأ بفهم ما يهمّها."
+						: "Building businesses begins with understanding what matters."
+				}
+			</h1>
+			<p class="mt-6 max-w-2xl text-lg leading-8 text-graphite dark:text-dark-text/80">
+				{
+					isArabic
+						? "واليا مؤسسة أعمال تركز اليوم على الحلول الرقمية، وتساعد الشركات من خلال تصميم المواقع وتطويرها بما ينسجم مع احتياجاتها وأهدافها."
+						: "Waliya is a business enterprise with a current focus on digital solutions. We help businesses through web design and development shaped around their needs and objectives."
+				}
+			</p>
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+				<PrimaryButton href={contactHref} locale={isArabic ? "ar" : "en"}>
+					{isArabic ? "ناقش متطلباتك" : "Discuss your requirements"}
+					<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+				</PrimaryButton>
+				<SecondaryButton href={servicesHref}>
+					{isArabic ? "تعرّف على تركيزنا الحالي" : "Explore our current focus"}
+				</SecondaryButton>
+			</div>
+		</div>
+
+		<aside class="relative overflow-hidden bg-navy px-7 py-8 text-white dark:bg-white dark:text-navy sm:px-9 sm:py-10 lg:col-span-4 lg:col-start-9">
+			<p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold dark:text-gold-hover">
+				{isArabic ? "هويتنا ووجهتنا" : "Our identity and direction"}
+			</p>
+			<p class="mt-8 text-3xl font-semibold tracking-[0.12em]" dir="ltr">WALIYA</p>
+			<p class="mt-5 border-s-2 border-gold ps-4 text-lg font-medium leading-8">
+				{
+					isArabic
+						? "نبني الأعمال. ونمكّن الإمكانات."
+						: "Building Businesses. Enabling Possibilities."
+				}
+			</p>
+			<p class="mt-8 border-t border-white/20 pt-5 text-sm leading-6 text-white/75 dark:border-navy/20 dark:text-graphite">
+				{isArabic ? "الاسم القانوني" : "Legal identity"}
+				<span class="mt-1 block font-semibold text-white dark:text-navy" dir="ltr">
+					Waliya Enterprizes
+				</span>
+			</p>
+		</aside>
+	</div>
+</section>
+
+<section class="bg-warm-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+		<div class="lg:col-span-5">
+			<SectionHeading
+				eyebrow={isArabic ? "من نحن" : "Who we are"}
+				title={
+					isArabic
+						? "ننظر إلى الأعمال كفرصة للبناء والتطور."
+						: "We see business as an opportunity to build and develop."
+				}
+			/>
+		</div>
+		<div class="space-y-5 text-base leading-8 text-graphite dark:text-dark-text/80 lg:col-span-6 lg:col-start-7">
+			<p>
+				{
+					isArabic
+						? "واليا هي العلامة العامة لمؤسسة Waliya Enterprizes. ننطلق من إيماننا بأن العمل الجيد يبدأ بفهم ما يريد النشاط التجاري تحقيقه، ثم اختيار خطوات عملية تساعده على التقدم."
+						: "WALIYA is the public brand of Waliya Enterprizes. We believe good work starts with understanding what a business is trying to achieve, then choosing practical steps that help move it forward."
+				}
+			</p>
+			<p>
+				{
+					isArabic
+						? "يتركز عملنا حالياً على الحلول الرقمية، مع اهتمام خاص بتجارب الويب المفيدة والواضحة. فالموقع الجيد لا يقتصر على مظهره؛ بل يساعد الناس على فهم العمل والتفاعل معه."
+						: "Our work currently centres on digital solutions, with a focus on useful, clear web experiences. A good website is more than its appearance; it helps people understand and engage with a business."
+				}
+			</p>
+		</div>
+	</div>
+</section>
+
+<section class="border-y border-soft-grey bg-ivory py-16 dark:border-white/10 dark:bg-navy md:py-20">
+	<div class="waliya-container">
+		<div class="mb-9 max-w-3xl">
+			<p class="waliya-eyebrow">{isArabic ? "ما نطمح إليه" : "What we are working towards"}</p>
+			<h2 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text md:text-4xl">
+				{isArabic ? "رؤية لبناء أعمال ذات قيمة مستدامة." : "A vision to build businesses with lasting value."}
+			</h2>
+		</div>
+		<div class="grid gap-8 md:grid-cols-2 md:gap-12">
+			<article class="border-t border-gold pt-5">
+				<h3 class="text-xl font-semibold text-navy dark:text-dark-text">
+					{isArabic ? "رؤيتنا" : "Our vision"}
+				</h3>
+				<p class="mt-3 max-w-xl leading-7 text-graphite dark:text-dark-text/80">
+					{
+						isArabic
+							? "أن نطوّر واليا على المدى البعيد لتكون مؤسسة تبني أعمالاً مسؤولة وقادرة على الاستمرار في قطاعات متنوعة. هذا طموح مستقبلي؛ أما تركيزنا الحالي فهو الحلول الرقمية."
+							: "Over the long term, we aspire to develop Waliya into an enterprise that builds responsible, sustainable businesses across different sectors. This is a future ambition; our current focus is digital solutions."
+					}
+				</p>
+			</article>
+			<article class="border-t border-soft-grey pt-5 dark:border-white/20">
+				<h3 class="text-xl font-semibold text-navy dark:text-dark-text">
+					{isArabic ? "رسالتنا" : "Our mission"}
+				</h3>
+				<p class="mt-3 max-w-xl leading-7 text-graphite dark:text-dark-text/80">
+					{
+						isArabic
+							? "تقديم حلول رقمية مفيدة وموثوقة وفعّالة، تساعد الشركات على التواصل بوضوح مع جمهورها وتدعم أهدافها العملية."
+							: "To create useful, reliable, and effective digital solutions that help businesses communicate clearly with their audiences and support practical objectives."
+					}
+				</p>
+			</article>
+		</div>
+	</div>
+</section>
+
+<section class="bg-warm-ivory py-16 dark:bg-dark-navy md:py-24">
+	<div class="waliya-container">
+		<div class="grid gap-9 lg:grid-cols-12 lg:gap-12">
+			<div class="lg:col-span-5">
+				<SectionHeading
+					eyebrow={isArabic ? "مبادئنا" : "Our principles"}
+					title={isArabic ? "طريقة عملنا جزء من قيمة ما نبنيه." : "How we work is part of what we build."}
+				/>
+			</div>
+			<ol class="grid gap-x-8 lg:col-span-6 lg:col-start-7 sm:grid-cols-2">
+				{
+					principles.map((principle) => (
+						<li class="border-t border-soft-grey py-5 dark:border-white/15">
+							<p class="text-xs font-semibold tracking-[0.14em] text-gold-hover dark:text-gold">
+								{principle.number}
+							</p>
+							<h3 class="mt-3 text-lg font-semibold text-navy dark:text-dark-text">
+								{isArabic ? principle.titleAr : principle.title}
+							</h3>
+							<p class="mt-2 text-sm leading-6 text-graphite dark:text-dark-text/75">
+								{isArabic ? principle.descriptionAr : principle.description}
+							</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<section class="bg-navy py-16 text-white dark:bg-dark-navy md:py-20">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+		<div class="lg:col-span-8">
+			<p class="waliya-eyebrow text-gold">{isArabic ? "تركيزنا الحالي" : "Our current focus"}</p>
+			<h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+				{isArabic ? "تصميم وتطوير المواقع." : "Web Design & Development."}
+			</h2>
+			<p class="mt-4 max-w-2xl leading-7 text-white/80">
+				{
+					isArabic
+						? "نصمم ونطور مواقع متجاوبة وسهلة الاستخدام، تراعي احتياجات الأعمال وتمنح الزوار تجربة رقمية واضحة."
+						: "We design and develop responsive, usable websites shaped around business needs and designed to give visitors a clear digital experience."
+				}
+			</p>
+		</div>
+		<div class="lg:col-span-4 lg:justify-self-end">
+			<SecondaryButton
+				href={servicesHref}
+				class="w-full border-white text-white hover:bg-white hover:text-navy dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-navy sm:w-auto"
+			>
+				{isArabic ? "استكشف خدماتنا" : "Explore our services"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</SecondaryButton>
+		</div>
+	</div>
+</section>
+
+<section class="bg-ivory py-16 dark:bg-dark-navy md:py-20">
+	<div class="waliya-container grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+		<div class="lg:col-span-8">
+			<p class="waliya-eyebrow">{isArabic ? "لنبدأ حواراً" : "Start a conversation"}</p>
+			<h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-navy dark:text-dark-text md:text-4xl">
+				{
+					isArabic
+						? "ما الذي تريد أن تبنيه أو تطوره؟"
+						: "What are you looking to build or develop?"
+				}
+			</h2>
+			<p class="mt-4 max-w-2xl leading-7 text-graphite dark:text-dark-text/80">
+				{
+					isArabic
+						? "أخبرنا عن مشروعك أو استفسارك، ولنبدأ بفهم ما يحتاجه عملك."
+						: "Tell us about your project or enquiry, and let’s start by understanding what your business needs."
+				}
+			</p>
+		</div>
+		<div class="lg:col-span-4 lg:justify-self-end">
+			<PrimaryButton href={contactHref} locale={isArabic ? "ar" : "en"} class="w-full sm:w-auto">
+				{isArabic ? "تواصل مع واليا" : "Contact Waliya"}
+				<span aria-hidden="true">{isArabic ? "←" : "→"}</span>
+			</PrimaryButton>
+		</div>
+	</div>
+</section>

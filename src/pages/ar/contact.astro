@@ -1,144 +1,185 @@
 ---
 import BaseLayoutRTL from "../../layouts/BaseLayoutRTL.astro";
-import { getNames } from "country-list";
+import { getCodeList } from "country-list";
 
-const countries = getNames();
+const regionNames = new Intl.DisplayNames(["ar"], { type: "region" });
+const countries = Object.keys(getCodeList())
+	.map((code) => regionNames.of(code.toUpperCase()) || code)
+	.sort((left, right) => left.localeCompare(right, "ar"));
 ---
 
 <BaseLayoutRTL
-	title="اتصل بنا"
-	description="تواصل مع واليا لمناقشة مشروعك والخطوة العملية التالية."
+	title="استفسارات مشاريع المواقع"
+	description="تواصل مع واليا لمناقشة مشروع لتصميم موقع إلكتروني وتطويره ومشاركة أهداف عملك ومتطلباتك."
 >
-	<section class="mx-auto max-w-7xl px-6 py-20 md:py-28">
+	<section class="waliya-container py-16 md:py-24">
 		<div class="max-w-3xl">
-			<p class="text-sm font-semibold tracking-[0.16em] text-primary-green dark:text-dark-green">
-				واليا
-			</p>
-			<h1 id="contact-heading" class="mt-4 text-4xl font-semibold leading-relaxed tracking-tight text-primary-dark dark:text-dark-text md:text-5xl">
-				اتصل بنا
+			<a
+				id="dynamic-back-link"
+				href="/ar/"
+				class="mb-8 hidden items-center gap-2 text-sm font-medium text-mid-grey transition-colors hover:text-navy dark:text-dark-text/70 dark:hover:text-gold"
+			>
+				<span aria-hidden="true">→</span> العودة إلى الرئيسية
+			</a>
+			<p class="waliya-eyebrow">استفسارات المشاريع</p>
+			<h1 id="contact-heading" class="mt-4 text-4xl font-semibold leading-relaxed tracking-tight text-navy dark:text-dark-text md:text-5xl">
+				لنتحدث عمّا تسعى إلى بنائه.
 			</h1>
-			<p class="mt-5 text-lg leading-8 text-text">
-				أخبرنا قليلاً عمّا تحتاج إليه، وسنساعدك في تحديد الخطوة العملية التالية.
+			<p class="mt-5 max-w-2xl text-lg leading-8 text-graphite dark:text-dark-text/80">
+				شاركنا هدف مشروعك والتحدي الرقمي الذي تعمل على حله وما تطمح إلى إنجازه. سنراجع استفسارك ونتواصل معك عبر بيانات الاتصال التي تقدمها.
 			</p>
 		</div>
 
 		<div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:gap-20">
-			<form
-				id="contact-form"
-				action="https://api.web3forms.com/submit"
-				method="POST"
-				data-astro-reload
-				class="space-y-6"
-			>
-				<input type="hidden" name="access_key" value="9919704a-968d-4211-8e27-48b0a6484b58" />
-				<div>
-					<label for="name" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						الاسم
-					</label>
-					<input
-						id="name"
-						name="name"
-						type="text"
-						autocomplete="name"
-						required
-						class="w-full border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					/>
+			<div>
+				<div class="mb-8">
+					<h2 id="contact-form-heading" class="text-2xl font-semibold tracking-tight text-navy dark:text-dark-text">
+						أخبرنا عن مشروعك
+					</h2>
+					<p id="contact-form-help" class="mt-2 text-sm leading-6 text-mid-grey dark:text-dark-text/70">
+						الحقول المميزة بـ <span class="text-gold" aria-hidden="true">*</span> مطلوبة.
+					</p>
 				</div>
-				<div>
-					<label for="business-name" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						اسم الشركة
-					</label>
-					<input
-						id="business-name"
-						name="business_name"
-						type="text"
-						autocomplete="organization"
-						class="w-full border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					/>
-				</div>
-				<div>
-					<label for="country" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						الدولة
-					</label>
-					<input
-						id="country"
-						name="country"
-						type="text"
-						list="country-list"
-						autocomplete="country-name"
-						required
-						class="w-full border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					/>
-					<datalist id="country-list">
-						{countries.map((country) => <option value={country}></option>)}
-					</datalist>
-				</div>
-				<div>
-					<label for="time-zone" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						المنطقة الزمنية <span class="font-normal text-gray-500 dark:text-gray-400">(اختياري)</span>
-					</label>
-					<input
-						id="time-zone"
-						name="time_zone"
-						type="text"
-						autocomplete="off"
-						class="w-full border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					/>
-				</div>
-				<div>
-					<label for="email" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						البريد الإلكتروني
-					</label>
-					<input
-						id="email"
-						name="email"
-						type="email"
-						autocomplete="email"
-						required
-						class="w-full border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					/>
-				</div>
-				<div>
-					<label for="message" class="mb-2 block text-sm font-semibold text-primary-dark dark:text-dark-text">
-						الرسالة
-					</label>
-					<textarea
-						id="message"
-						name="message"
-						rows="6"
-						required
-						class="w-full resize-y border border-primary-green bg-white px-4 py-3 text-text outline-none transition focus:border-primary-dark dark:border-dark-green dark:bg-dark-surface dark:focus:border-dark-text"
-					></textarea>
-				</div>
-				<button
-					type="submit"
-					class="inline-flex items-center justify-center bg-primary-green px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
+				<form
+					id="contact-form"
+					action="https://api.web3forms.com/submit"
+					method="POST"
+					data-astro-reload
+					aria-labelledby="contact-form-heading"
+					aria-describedby="contact-form-help"
+					class="space-y-5"
 				>
-					إرسال الرسالة
-				</button>
-			</form>
-
-			<aside class="h-fit border border-border bg-surface p-8 md:p-10">
-				<h2 class="text-xl font-semibold text-primary-dark dark:text-dark-text">بيانات التواصل</h2>
-				<p class="mt-3 leading-7 text-text">
-					هل تفضل التواصل مباشرة؟ يسعدنا مناقشة أهدافك وكيف يمكننا مساعدتك على تحقيقها.
+					<input type="hidden" name="access_key" value="9919704a-968d-4211-8e27-48b0a6484b58" />
+					<div>
+						<label for="name" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							الاسم <span class="text-gold" aria-hidden="true">*</span>
+						</label>
+						<input
+							id="name"
+							name="name"
+							type="text"
+							autocomplete="name"
+							required
+							dir="auto"
+							class="waliya-field"
+						/>
+					</div>
+					<div>
+						<label for="business-name" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							اسم الشركة <span class="font-normal text-mid-grey dark:text-dark-text/60">(اختياري)</span>
+						</label>
+						<input
+							id="business-name"
+							name="business_name"
+							type="text"
+							autocomplete="organization"
+							dir="auto"
+							class="waliya-field"
+						/>
+					</div>
+					<div>
+						<label for="country" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							الدولة <span class="text-gold" aria-hidden="true">*</span>
+						</label>
+						<input
+							id="country"
+							name="country"
+							type="text"
+							list="country-list"
+							autocomplete="country-name"
+							required
+							dir="auto"
+							class="waliya-field"
+						/>
+						<datalist id="country-list">
+							{countries.map((country) => <option value={country}></option>)}
+						</datalist>
+					</div>
+					<div>
+						<label for="time-zone" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							المنطقة الزمنية <span class="font-normal text-mid-grey dark:text-dark-text/60">(اختياري)</span>
+						</label>
+						<input
+							id="time-zone"
+							name="time_zone"
+							type="text"
+							autocomplete="off"
+							dir="ltr"
+							class="waliya-field"
+						/>
+					</div>
+					<div>
+						<label for="email" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							البريد الإلكتروني <span class="text-gold" aria-hidden="true">*</span>
+						</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							autocomplete="email"
+							required
+							dir="ltr"
+							class="waliya-field"
+						/>
+					</div>
+					<div>
+						<label for="message" class="mb-2 block text-sm font-semibold text-navy dark:text-dark-text">
+							الرسالة <span class="text-gold" aria-hidden="true">*</span>
+						</label>
+						<textarea
+							id="message"
+							name="message"
+							rows="6"
+							required
+							dir="auto"
+							class="waliya-field resize-y"
+						></textarea>
+					</div>
+					<button
+						type="submit"
+						class="inline-flex min-h-12 items-center justify-center bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-60"
+					>
+						إرسال الرسالة
+					</button>
+				</form>
+				<p
+					id="contact-success"
+					class="mt-5 hidden text-sm font-medium text-success dark:text-dark-text"
+					role="status"
+					aria-live="polite"
+				>
+					شكراً لك، تم إرسال رسالتك.
 				</p>
-				<dl class="mt-7 divide-y divide-border dark:divide-dark-border">
-					<div class="py-5 first:pt-0">
-						<dt class="text-sm font-semibold text-primary-dark dark:text-dark-text">البريد الإلكتروني</dt>
+				<p id="contact-error" class="mt-5 hidden text-sm font-medium text-error dark:text-[#FCA5A5]" role="alert" aria-live="assertive">
+					تعذر إرسال رسالتك الآن. يرجى المحاولة مرة أخرى.
+				</p>
+			</div>
+
+			<aside class="h-fit border border-soft-grey bg-warm-ivory p-6 dark:border-white/10 dark:bg-dark-navy sm:p-8">
+				<h2 class="text-xl font-semibold text-navy dark:text-dark-text">بيانات التواصل</h2>
+				<p class="mt-3 leading-7 text-graphite dark:text-dark-text/80">
+					يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني أو الهاتف. وللاستفسار عن مشروع، استخدم النموذج لمشاركة تفاصيل متطلباتك.
+				</p>
+				<dl class="mt-7 divide-y divide-soft-grey dark:divide-white/10">
+					<div class="pb-5">
+						<dt class="text-sm font-semibold text-navy dark:text-dark-text">البريد الإلكتروني</dt>
 						<dd class="mt-1">
-							<a href="mailto:waliya.info@gmail.com" class="text-text transition-colors hover:text-primary-green hover:underline dark:hover:text-dark-green">
+							<a href="mailto:waliya.info@gmail.com" dir="ltr" class="inline-block text-graphite transition-colors hover:text-gold-hover hover:underline dark:text-dark-text dark:hover:text-gold">
 								waliya.info@gmail.com
 							</a>
 						</dd>
 					</div>
-					<div class="pt-5">
-						<dt class="text-sm font-semibold text-primary-dark dark:text-dark-text">الهاتف</dt>
+					<div class="py-5">
+						<dt class="text-sm font-semibold text-navy dark:text-dark-text">الهاتف</dt>
 						<dd class="mt-1">
-							<a href="tel:+917032288966" class="text-text transition-colors hover:text-primary-green hover:underline dark:hover:text-dark-green">
+							<a href="tel:+917032288966" dir="ltr" class="inline-block text-graphite transition-colors hover:text-gold-hover hover:underline dark:text-dark-text dark:hover:text-gold">
 								+91 703 22 88 966
 							</a>
 						</dd>
+					</div>
+					<div class="pt-5">
+						<dt class="text-sm font-semibold text-navy dark:text-dark-text">الموقع</dt>
+						<dd class="mt-1 text-graphite dark:text-dark-text/80">حيدر آباد، الهند</dd>
 					</div>
 				</dl>
 			</aside>
@@ -210,8 +251,8 @@ const countries = getNames();
 			const location = trace.split(/\r?\n/).find((line) => line.startsWith("loc="));
 			const countryCode = location?.slice("loc=".length).trim();
 			if (countryCode && !countryField.value.trim()) {
-				const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-				countryField.value = regionNames.of(countryCode) || countryCode;
+				const visitorRegionNames = new Intl.DisplayNames(["ar"], { type: "region" });
+				countryField.value = visitorRegionNames.of(countryCode) || countryCode;
 			}
 		} catch (error) {
 			console.error("Unable to detect the visitor's country.", error);
@@ -220,4 +261,106 @@ const countries = getNames();
 
 	document.addEventListener("astro:page-load", initializeVisitorLocation);
 	initializeVisitorLocation();
+
+	const initializeBackLink = () => {
+		const backLink = document.getElementById("dynamic-back-link");
+		if (!backLink || backLink.dataset.initialized === "true") return;
+		backLink.dataset.initialized = "true";
+
+		const isNavLink = new URLSearchParams(window.location.search).get("ref") === "nav";
+		let contactOriginPath: string | null = null;
+		try {
+			contactOriginPath = sessionStorage.getItem("contactOriginPath");
+			sessionStorage.removeItem("contactOriginPath");
+		} catch (error) {
+			console.error("تعذر قراءة سجل التنقل إلى صفحة التواصل.", error);
+		}
+
+		if (isNavLink) return;
+
+		let referrerPath = "";
+		if (document.referrer) {
+			try {
+				const referrer = new URL(document.referrer);
+				if (referrer.origin === window.location.origin) referrerPath = referrer.pathname;
+			} catch (error) {
+				console.error("تعذر تحديد الصفحة السابقة.", error);
+			}
+		}
+
+		const originPath = (contactOriginPath || referrerPath).replace(/\/$/, "") || "/";
+		if (!originPath || originPath === "/ar/contact" || originPath === "/contact") return;
+
+		const backPages: Record<string, { href: string; label: string }> = {
+			"/ar/services": { href: "/ar/services/", label: "العودة إلى الخدمات" },
+			"/ar/client-stories": { href: "/ar/client-stories/", label: "العودة إلى قصص النجاح" },
+			"/ar/about": { href: "/ar/about/", label: "العودة إلى من نحن" },
+			"/ar/": { href: "/ar/", label: "العودة إلى الرئيسية" },
+			"/ar": { href: "/ar/", label: "العودة إلى الرئيسية" },
+		};
+		const destination = backPages[originPath] || backPages["/ar/"];
+		backLink.href = destination.href;
+		backLink.innerHTML = `<span aria-hidden="true">→</span> ${destination.label}`;
+		backLink.classList.remove("hidden");
+		backLink.classList.add("inline-flex");
+	};
+
+	document.addEventListener("astro:page-load", initializeBackLink);
+	initializeBackLink();
+</script>
+
+<script is:inline>
+	(() => {
+		const initializeContactForm = () => {
+			const form = document.querySelector("#contact-form");
+			const successMessage = document.querySelector("#contact-success");
+			const errorMessage = document.querySelector("#contact-error");
+			if (!(form instanceof HTMLFormElement) || !successMessage || !errorMessage) return;
+			if (form.dataset.submitHandlerBound === "true") return;
+			form.dataset.submitHandlerBound = "true";
+
+			form.addEventListener("submit", async (event) => {
+				event.preventDefault();
+				successMessage.classList.add("hidden");
+				errorMessage.classList.add("hidden");
+				if (!form.reportValidity()) return;
+
+				const submitButton = form.querySelector('button[type="submit"]');
+				if (!(submitButton instanceof HTMLButtonElement)) return;
+				const originalLabel = submitButton.textContent;
+				submitButton.disabled = true;
+				form.setAttribute("aria-busy", "true");
+				submitButton.textContent =
+					document.documentElement.lang === "ar" ? "جارٍ الإرسال…" : "Sending…";
+
+				try {
+					const response = await fetch(form.action, {
+						method: "POST",
+						headers: { "Content-Type": "application/json", Accept: "application/json" },
+						body: JSON.stringify(Object.fromEntries(new FormData(form))),
+					});
+					const result = await response.json();
+					if (!response.ok || result.success !== true) {
+						throw new Error("تعذر إرسال نموذج التواصل عبر Web3Forms.");
+					}
+					form.hidden = true;
+					successMessage.classList.remove("hidden");
+				} catch {
+					errorMessage.classList.remove("hidden");
+				} finally {
+					form.removeAttribute("aria-busy");
+					if (!form.hidden) {
+						submitButton.disabled = false;
+						submitButton.textContent = originalLabel;
+					}
+				}
+			});
+		};
+
+		if (document.documentElement.dataset.contactFormSubmitHandlerBound !== "true") {
+			document.documentElement.dataset.contactFormSubmitHandlerBound = "true";
+			document.addEventListener("astro:page-load", initializeContactForm);
+		}
+		initializeContactForm();
+	})();
 </script>

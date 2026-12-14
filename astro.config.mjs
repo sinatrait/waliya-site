@@ -8,7 +8,8 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://waliya.in',
+  site: 'https://www.waliya.in',
+  trailingSlash: 'always',
   adapter: vercel(),
   devToolbar: {
     enabled: false

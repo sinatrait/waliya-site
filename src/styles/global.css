@@ -1,40 +1,105 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-	--color-primary-green: #3A6931;
-	--color-primary-dark: #2A4D24;
-	--color-accent-copper: #B5653A;
-	--color-surface: #F7F6F2;
-	--color-border: #E5E3DC;
-	--color-text: #1F2421;
-	--color-dark-page: #111827;
-	--color-dark-surface: #1F2937;
-	--color-dark-border: #374151;
-	--color-dark-text: #F9FAFB;
-	--color-dark-green: #75B86A;
-	--font-sans: "Inter", sans-serif;
+	--color-navy: #0B1F33;
+	--color-navy-hover: #12314F;
+	--color-graphite: #252A30;
+	--color-ivory: #F4F1EA;
+	--color-warm-ivory: #FAF9F6;
+	--color-gold: #B49A67;
+	--color-gold-hover: #806740;
+	--color-white: #FFFFFF;
+	--color-soft-grey: #E3E0D8;
+	--color-mid-grey: #6B7075;
+	--color-dark-navy: #071827;
+	--color-success: #276749;
+	--color-error: #A33A32;
+
+	/* Compatibility aliases: keep existing components compiling during foundation rollout. */
+	--color-primary-green: #0B1F33;
+	--color-primary-dark: #0B1F33;
+	--color-accent-copper: #B49A67;
+	--color-surface: #F4F1EA;
+	--color-border: #E3E0D8;
+	--color-text: #252A30;
+	--color-dark-page: #071827;
+	--color-dark-surface: #0B1F33;
+	--color-dark-border: #3A4A5A;
+	--color-dark-text: #FAF9F6;
+	--color-dark-green: #B49A67;
+
+	--font-sans: "Inter", "Noto Sans Arabic", sans-serif;
+	--font-heading: "Instrument Sans", "Noto Kufi Arabic", sans-serif;
 }
 
 html.dark {
 	color-scheme: dark;
-	--color-surface: var(--color-dark-surface);
-	--color-border: var(--color-dark-border);
-	--color-text: var(--color-dark-text);
+	--color-surface: #0B1F33;
+	--color-border: #3A4A5A;
+	--color-text: #FAF9F6;
 }
 
 @layer base {
+	html {
+		background: #F4F1EA;
+		scroll-behavior: smooth;
+	}
+
 	body {
 		background-color: var(--color-surface);
 		color: var(--color-text);
-		font-family: var(--font-sans);
+		font-family: "Inter", "Noto Sans Arabic", sans-serif;
+		font-size: 16px;
+		line-height: 1.65;
 	}
-}
 
-html.dark body {
-	background-color: var(--color-dark-page);
+	html[lang="ar"] body {
+		font-family: "Noto Sans Arabic", "Inter", sans-serif;
+		line-height: 1.8;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: "Instrument Sans", "Noto Kufi Arabic", sans-serif;
+		color: var(--color-navy);
+	}
+
+	html[lang="ar"] h1,
+	html[lang="ar"] h2,
+	html[lang="ar"] h3,
+	html[lang="ar"] h4,
+	html[lang="ar"] h5,
+	html[lang="ar"] h6 {
+		font-family: "Noto Kufi Arabic", "Instrument Sans", sans-serif;
+		line-height: 1.3;
+	}
+
+	html.dark body {
+		background-color: var(--color-dark-page);
+	}
+
+	html.dark h1,
+	html.dark h2,
+	html.dark h3,
+	html.dark h4,
+	html.dark h5,
+	html.dark h6 {
+		color: var(--color-dark-text);
+	}
+
+	a,
+	button,
+	input,
+	textarea,
+	select {
+		-webkit-tap-highlight-color: transparent;
+	}
 }
 
 a:focus-visible,
@@ -42,13 +107,8 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-	outline: 3px solid var(--color-primary-dark);
+	outline: 3px solid #806740;
 	outline-offset: 3px;
-}
-
-.bg-primary-dark a:focus-visible,
-.bg-primary-dark button:focus-visible {
-	outline-color: #fff;
 }
 
 html.dark a:focus-visible,
@@ -57,4 +117,181 @@ html.dark input:focus-visible,
 html.dark textarea:focus-visible,
 html.dark select:focus-visible {
 	outline-color: var(--color-dark-text);
+}
+
+.waliya-container {
+	width: min(100% - 48px, 1280px);
+	margin-inline: auto;
+}
+
+.waliya-editorial {
+	width: min(100% - 48px, 760px);
+	margin-inline: auto;
+}
+
+.waliya-large {
+	width: min(100% - 48px, 1440px);
+	margin-inline: auto;
+}
+
+.waliya-legal {
+	width: min(100% - 48px, 840px);
+	margin-inline: auto;
+}
+
+.waliya-eyebrow {
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #806740;
+}
+
+html.dark .waliya-eyebrow {
+	color: #B49A67;
+}
+
+.waliya-field {
+	width: 100%;
+	min-height: 48px;
+	border: 1px solid #E3E0D8;
+	border-radius: 2px;
+	background: #FFFFFF;
+	color: #252A30;
+	padding: 12px 16px;
+}
+
+html.dark .waliya-field {
+	border-color: #3A4A5A;
+	background: #0B1F33;
+	color: #FAF9F6;
+}
+
+.waliya-field:focus {
+	border-color: #0B1F33;
+}
+
+html.dark .waliya-field:focus {
+	border-color: #B49A67;
+}
+
+.bidi-ltr,
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[name="email"],
+[dir="rtl"] input[name="time_zone"] {
+	direction: ltr;
+	text-align: start;
+	unicode-bidi: isolate;
+}
+
+.waliya-header-control,
+.waliya-header-contact {
+	border: 1px solid #E3E0D8;
+	background: #FAF9F6;
+	color: #252A30;
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease,
+		color 160ms ease;
+}
+
+.waliya-header-control:hover,
+.waliya-header-control:active {
+	border-color: #0B1F33;
+	background: #FFFFFF;
+	color: #0B1F33;
+}
+
+.waliya-header-control:disabled {
+	border-color: #E3E0D8;
+	background: #FAF9F6;
+	color: #6B7075;
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+html.dark .waliya-header-control,
+html.dark .waliya-header-contact {
+	border-color: rgba(250, 249, 246, 0.24);
+	background: #0B1F33;
+	color: #FAF9F6;
+}
+
+html.dark .waliya-header-control:hover,
+html.dark .waliya-header-control:active {
+	border-color: #B49A67;
+	background: #12314F;
+	color: #FFFFFF;
+}
+
+html.dark .waliya-header-control:disabled {
+	border-color: rgba(250, 249, 246, 0.14);
+	background: #071827;
+	color: rgba(250, 249, 246, 0.45);
+}
+
+.waliya-header-contact {
+	border-color: #0B1F33;
+	background: #0B1F33;
+	color: #FFFFFF;
+}
+
+.waliya-header-contact:hover,
+.waliya-header-contact:active {
+	border-color: #12314F;
+	background: #12314F;
+	color: #FFFFFF;
+}
+
+.waliya-header-contact:focus-visible,
+.waliya-header-control:focus-visible {
+	outline: 3px solid #B49A67;
+	outline-offset: 3px;
+}
+
+.waliya-header-contact:disabled {
+	border-color: #6B7075;
+	background: #6B7075;
+	color: #FFFFFF;
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+html.dark .waliya-header-contact {
+	border-color: #FAF9F6;
+	background: #FAF9F6;
+	color: #0B1F33;
+}
+
+html.dark .waliya-header-contact:hover,
+html.dark .waliya-header-contact:active {
+	border-color: #F4F1EA;
+	background: #F4F1EA;
+	color: #0B1F33;
+}
+
+@media (max-width: 767px) {
+	.waliya-container,
+	.waliya-editorial,
+	.waliya-large,
+	.waliya-legal {
+		width: min(100% - 32px, 1280px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
 }

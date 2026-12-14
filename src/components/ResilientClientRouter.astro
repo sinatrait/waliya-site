@@ -1,0 +1,43 @@
+---
+import { ClientRouter } from "astro:transitions";
+---
+
+<script is:inline>
+	(() => {
+		const documentPrototype = Document.prototype;
+		const nativeStartViewTransition = documentPrototype.startViewTransition;
+		if (
+			typeof nativeStartViewTransition !== "function" ||
+			documentPrototype.__waliyaViewTransitionGuard === true
+		) {
+			return;
+		}
+
+		Object.defineProperty(documentPrototype, "__waliyaViewTransitionGuard", { value: true });
+		let warningLogged = false;
+
+		Object.defineProperty(documentPrototype, "startViewTransition", {
+			configurable: true,
+			writable: true,
+			value: function (updateCallback, options) {
+				const transition = nativeStartViewTransition.call(this, updateCallback, options);
+				void transition.ready.catch((error) => {
+					if (error instanceof DOMException && error.name === "InvalidStateError") {
+						if (!warningLogged) {
+							warningLogged = true;
+							console.warn(
+								"[Waliya] The browser aborted the native view transition; Astro navigation continues without its visual animation.",
+							);
+						}
+						return;
+					}
+
+					console.error("[Waliya] Unable to initialize the native view transition.", error);
+				});
+				return transition;
+			},
+		});
+	})();
+</script>
+
+<ClientRouter />
